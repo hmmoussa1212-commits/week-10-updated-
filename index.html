@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Week 10">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1a1f5e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<title>Week 10</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{min-height:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f0f4ff;color:#111827;max-width:430px;margin:0 auto;min-height:100dvh;overflow-x:hidden;padding-bottom:96px}
+:root{--navy:#1a1f5e;--indigo:#3730a3;--violet:#6d28d9;--emerald:#059669;--gold:#d97706;--gold-b:#fbbf24;--card:#ffffffed;}
+.app{min-height:100dvh;background:linear-gradient(180deg,#0e1348 0%,#1a1f5e 20%,#f0f4ff 42%,#fff 100%)}
+/* HEAD */
+.focus-head{position:relative;min-height:185px;padding:28px 20px 22px;background:linear-gradient(160deg,#0b0f3a 0%,#1a1f5e 48%,#2d369e 100%);overflow:hidden}
+.focus-head:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 40%,rgba(217,119,6,.26) 0 58px,transparent 59px),radial-gradient(circle at 14% 74%,rgba(109,40,217,.15) 0 44px,transparent 45px)}
+.focus-head:after{content:"📚";position:absolute;right:-4px;top:-6px;font-size:76px;transform:rotate(-10deg);opacity:.18}
+.topbar{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}
+.circle-btn{width:52px;height:52px;border-radius:20px;border:none;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);font-size:23px;color:#fff;cursor:pointer}
+.bell-btn{position:relative}
+.notif-badge{position:absolute;right:-4px;top:-4px;background:var(--gold);color:#fff;border-radius:999px;font-size:11px;font-weight:950;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.hello{position:relative;z-index:1;margin-top:10px;color:#fff}
+.hello h1{font-size:27px;font-weight:800}
+.hello p{font-size:15px;font-weight:700;margin-top:2px;color:#a5b4fc}
+.week-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(217,119,6,.2);border:1px solid rgba(251,191,36,.38);border-radius:999px;padding:5px 13px;margin-top:9px;color:#fbbf24;font-size:12px;font-weight:900}
+/* DATE CARD */
+.date-card{margin:-16px 20px 18px;position:relative;z-index:3;background:var(--card);backdrop-filter:blur(20px);border-radius:24px;box-shadow:0 16px 38px rgba(26,31,94,.14);padding:15px}
+.date-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.date-cell{display:flex;gap:10px;align-items:center}
+.date-icon{font-size:24px}
+.date-cell b{display:block;font-size:16px;color:#111827}
+.date-cell span{display:block;font-size:12px;color:var(--indigo);font-weight:800;margin-top:2px}
+.date-cell.hijri{border-left:1px solid #e5e7eb;padding-left:14px}
+.date-cell.hijri span{color:var(--gold)}
+.clock{text-align:center;margin-top:10px;padding-top:9px;border-top:1px solid #e5e7eb;color:#555;font-size:14px;font-weight:700}
+/* BANNER */
+.focus-banner{margin:0 20px 16px;border-radius:22px;background:linear-gradient(135deg,#eef2ff,#fefce8);border:1px solid #c7d2fe;padding:16px;display:flex;align-items:center;gap:13px;box-shadow:0 6px 20px rgba(55,48,163,.08)}
+.focus-banner .bn-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#eef2ff;font-size:24px;flex-shrink:0}
+.focus-banner p{font-size:16px;line-height:1.45;color:var(--navy);font-style:italic;font-weight:700}
+/* SEMESTER ALERT */
+.semester-alert{margin:0 16px 16px;background:linear-gradient(135deg,var(--navy),var(--indigo));border-radius:22px;padding:16px;color:#fff;box-shadow:0 10px 26px rgba(26,31,94,.22)}
+.semester-alert h3{font-size:16px;font-weight:900;margin-bottom:8px}
+.class-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:10px 13px;margin-bottom:6px}
+.class-pill .cp-day{color:#fbbf24;font-size:11px;margin-bottom:2px;font-weight:900}
+.class-pill .cp-name{color:#fff;font-size:13px;font-weight:900}
+.class-pill .cp-note{color:#a5b4fc;font-size:11px;margin-top:2px}
+/* WEEK OVERVIEW */
+.week-overview{margin:0 16px 16px;background:var(--card);border-radius:26px;padding:16px;box-shadow:0 10px 26px rgba(26,31,94,.07)}
+.week-overview h2{color:var(--navy);margin-bottom:10px;font-size:17px}
+.week-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.week-stat{background:linear-gradient(135deg,#eef2ff,#fefce8);border:1px solid #c7d2fe;border-radius:16px;padding:12px;text-align:center}
+.ws-num{font-size:24px;font-weight:950;color:var(--navy)}
+.ws-label{font-size:11px;color:var(--indigo);font-weight:900;margin-top:2px}
+/* TABS */
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none;position:sticky;top:0;z-index:20;background:rgba(240,244,255,.92);backdrop-filter:blur(14px)}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{border:none;min-width:66px;border-radius:17px;padding:9px 7px;background:rgba(255,255,255,.85);color:var(--navy);font-weight:900;box-shadow:0 3px 10px rgba(0,0,0,.06);cursor:pointer;font-size:13px;transition:all .2s}
+.tab-btn small{display:block;font-size:10px;color:var(--indigo);margin-top:2px}
+.tab-btn.active{background:linear-gradient(135deg,var(--indigo),var(--navy));color:#fff}
+.tab-btn.active small{color:#a5b4fc}
+.tab-btn.weekend{background:linear-gradient(135deg,#fef9c3,#fef3c7)}
+.tab-btn.weekend.active{background:linear-gradient(135deg,var(--gold),#b45309);color:#fff}
+.tab-btn.weekend.active small{color:#fef3c7}
+.tab-btn.class-day{background:linear-gradient(135deg,#f5f3ff,#ede9fe)}
+.tab-btn.class-day.active{background:linear-gradient(135deg,var(--violet),#4c1d95);color:#fff}
+/* DAY PANELS */
+.day-panel{display:none}
+.day-panel.active{display:block}
+.main-card{margin:0 16px 16px;background:var(--card);border-radius:26px;padding:16px;box-shadow:0 16px 38px rgba(0,0,0,.07)}
+.today-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:13px}
+.today-title h2{font-size:29px;color:var(--navy);font-weight:800}
+.today-title p{font-size:12px;color:#6b7280;font-weight:700;margin-top:2px}
+.mode-pill{border:1.5px solid #c7d2fe;background:#eef2ff;border-radius:999px;padding:9px 12px;color:var(--navy);font-weight:900;font-size:12px;white-space:nowrap;cursor:default}
+.mode-pill.gold{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+.mode-pill.violet{background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6}
+/* HERO */
+.hero-task{display:grid;grid-template-columns:68px 1fr auto;gap:12px;align-items:center;border:1px solid #c7d2fe;border-radius:20px;padding:14px;margin-bottom:13px;background:linear-gradient(135deg,#eef2ff,#f0f9ff)}
+.hero-icon{width:58px;height:58px;border-radius:50%;background:#eef2ff;display:grid;place-items:center;font-size:30px}
+.hero-task span{font-size:12px;color:var(--indigo);font-weight:900}
+.hero-task h3{font-size:16px;color:#111827;margin-top:3px;line-height:1.25}
+.hero-task p{font-size:11.5px;color:#4b5563;margin-top:3px;line-height:1.35}
+.hero-count{font-size:11px;color:var(--navy);border:1px solid #c7d2fe;border-radius:999px;padding:7px 9px;font-weight:900;background:#eef2ff;white-space:nowrap}
+/* QUICK GRID */
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:13px}
+.quick-grid button{border:1px solid #c7d2fe;border-radius:16px;background:linear-gradient(135deg,#eef2ff,#fefce8);padding:9px 4px;font-size:21px;color:var(--navy);font-weight:900;cursor:pointer}
+.quick-grid button:active{transform:scale(.95)}
+.quick-grid span{display:block;font-size:10px;margin-top:3px;color:var(--navy)}
+/* NOW-NEXT */
+.now-next{display:grid;grid-template-columns:1fr 1fr;border:1px solid #c7d2fe;background:#eef2ff;border-radius:20px;overflow:hidden;margin-bottom:13px}
+.now-next>div{padding:12px}
+.now-next>div:first-child{border-right:1px solid #c7d2fe}
+.now-next b{display:block;font-size:14px;margin-bottom:3px}
+.now-next span{font-size:12px;color:#374151}
+/* STRIPS */
+.class-strip{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1px solid #ddd6fe;border-radius:16px;padding:11px 13px;margin-bottom:9px;display:flex;align-items:center;gap:9px}
+.class-strip .cs-icon{font-size:22px}
+.class-strip .cs-text{font-size:13px;font-weight:900;color:#5b21b6}
+.class-strip .cs-note{font-size:11px;color:#7c3aed;margin-top:2px}
+.social-strip{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1px solid #6ee7b7;border-radius:16px;padding:11px 13px;margin-bottom:9px;display:flex;align-items:center;gap:9px}
+.social-strip .ss-icon{font-size:22px}
+.social-strip .ss-text{font-size:13px;font-weight:900;color:var(--emerald)}
+.social-strip .ss-note{font-size:11px;color:#10b981;margin-top:2px}
+.mfva-strip{background:linear-gradient(135deg,#fefce8,#fef9c3);border:1px solid #fcd34d;border-radius:16px;padding:11px 13px;margin-bottom:9px;display:flex;align-items:center;gap:9px}
+.mfva-strip .ms-icon{font-size:22px}
+.mfva-strip .ms-text{font-size:13px;font-weight:900;color:#92400e}
+.mfva-strip .ms-note{font-size:11px;color:#b45309;margin-top:2px}
+/* PROGRESS */
+.progress-label{font-size:11px;color:var(--indigo);font-weight:900;margin-bottom:3px}
+.progress-bar-wrap{background:#e5e7eb;border-radius:999px;height:6px;margin-bottom:13px;overflow:hidden}
+.progress-bar{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--indigo),var(--gold-b));transition:width .5s}
+/* TASKS */
+.task-row{position:relative;display:grid;grid-template-columns:44px 64px 11px 1fr 26px;gap:9px;align-items:center;min-height:68px;border-radius:17px;border:1.5px solid #e5e7eb;margin-bottom:7px;padding:8px;background:#fff;cursor:pointer;transition:all .2s}
+.task-row input{display:none}
+.task-row.work{background:linear-gradient(135deg,#eef2ff,#e0e7ff);border-color:#a5b4fc}
+.task-row.study{background:linear-gradient(135deg,#fefce8,#fef3c7);border-color:#fcd34d}
+.task-row.social{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border-color:#6ee7b7}
+.task-row.spiritual{background:linear-gradient(135deg,#fdf4ff,#f5f3ff);border-color:#e9d5ff}
+.task-row.class-row{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border-color:#c4b5fd;border-width:2px}
+.task-row:has(input:checked){opacity:.5;filter:saturate(.6)}
+.task-row:has(input:checked) .task-title{text-decoration:line-through;color:#9ca3af}
+.task-row:has(input:checked) .custom-cb{background:linear-gradient(135deg,var(--indigo),var(--navy));border-color:transparent}
+.task-row:has(input:checked) .custom-cb::after{opacity:1;transform:rotate(45deg) scale(1)}
+.task-row.missed-state{opacity:.46;filter:saturate(.4) sepia(.18)}
+.task-row.missed-state .task-title{text-decoration:line-through;color:#9ca3af}
+.task-row.missed-state .custom-cb{background:linear-gradient(135deg,#ef4444,#b91c1c);border-color:transparent}
+.task-row.missed-state .custom-cb::after{content:'×';position:absolute;left:4px;top:1px;width:auto;height:auto;border:none;font-size:14px;font-weight:900;color:#fff;opacity:1;transform:none}
+.miss-btn{position:absolute;right:36px;top:50%;transform:translateY(-50%);border:none;background:transparent;font-size:14px;cursor:pointer;opacity:0;transition:opacity .2s;padding:4px;color:#ef4444;font-weight:900;border-radius:8px;line-height:1}
+.task-row:hover .miss-btn,.task-row.missed-state .miss-btn{opacity:1}
+.task-row.missed-state .miss-btn{color:#b91c1c}
+.miss-tooltip{position:absolute;bottom:calc(100% + 6px);right:0;background:#1f2937;color:#fff;font-size:11px;font-weight:800;border-radius:8px;padding:5px 9px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .18s;z-index:10}
+.task-row:hover .miss-tooltip{opacity:1}
+.task-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.7);font-size:19px}
+.task-time{font-size:11px;font-weight:950;color:var(--indigo);text-align:right;line-height:1.3}
+.task-dot{width:10px;height:10px;border-radius:50%;background:var(--indigo);box-shadow:0 0 0 3px rgba(55,48,163,.14);flex-shrink:0}
+.task-main{min-width:0}
+.task-title{font-size:14px;font-weight:950;color:#1e293b;line-height:1.25;transition:color .2s}
+.task-note{font-size:11px;color:#4b5563;line-height:1.3;margin-top:2px}
+.custom-cb{width:25px;height:25px;border-radius:7px;border:2px solid #d1d5db;background:#fff;flex-shrink:0;position:relative;transition:all .2s}
+.custom-cb::after{content:'';position:absolute;left:6px;top:2px;width:7px;height:12px;border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;opacity:0;transform:rotate(45deg) scale(.6);transition:all .2s}
+.task-row.work .custom-cb{border-color:#a5b4fc}
+.task-row.study .custom-cb{border-color:#fcd34d}
+.task-row.social .custom-cb{border-color:#6ee7b7}
+.task-row.spiritual .custom-cb{border-color:#c4b5fd}
+.task-row.class-row .custom-cb{border-color:#7c3aed}
+/* CARDS */
+.card-section{margin:0 16px 16px;background:var(--card);border-radius:26px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.06)}
+.card-section h2{color:var(--navy);margin-bottom:9px;font-size:17px}
+/* WATER */
+.water-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.water-drop{font-size:25px;cursor:pointer;transition:transform .2s;opacity:.28;line-height:1}
+.water-drop.filled{opacity:1;transform:scale(1.08)}
+.water-label{margin-top:7px;font-size:12px;color:var(--indigo);font-weight:800}
+/* PRAYERS */
+.prayer-grid-list{display:flex;flex-direction:column;gap:7px;margin:9px 0}
+.prayer-row{display:flex;align-items:center;justify-content:space-between;background:#f5f3ff;border:1px solid #e9d5ff;border-radius:13px;padding:10px 13px}
+.pr-name{font-size:14px;font-weight:900;color:var(--navy)}
+.pr-time{font-size:12px;color:var(--indigo);font-weight:700}
+.pr-check{width:28px;height:28px;border-radius:8px;border:2px solid #c4b5fd;background:#fff;cursor:pointer;display:grid;place-items:center;font-size:13px;transition:all .2s}
+.pr-check.done{background:linear-gradient(135deg,var(--violet),var(--indigo));border-color:transparent;color:#fff}
+/* SPIRITUAL GRID */
+.spiritual-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+.spiritual-item{background:#f5f3ff;border:1px solid #e9d5ff;border-radius:16px;padding:12px;text-align:center}
+.si-icon{font-size:26px;margin-bottom:3px}
+.spiritual-item label{display:block;font-size:12px;color:#7c3aed;font-weight:900;margin-bottom:5px}
+.spiritual-item input{width:100%;border:1px solid #e9d5ff;border-radius:9px;padding:6px 7px;font-size:13px;text-align:center;background:#fff}
+/* WORK CHECK */
+.work-check-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.wc-btn{border:none;border-radius:16px;padding:13px 9px;font-weight:900;font-size:13px;cursor:pointer}
+.wc-yes{background:linear-gradient(135deg,#ecfdf5,#d1fae5);color:var(--emerald);border:1.5px solid #6ee7b7}
+.wc-no{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;border:1.5px solid #fcd34d}
+.wc-yes.sel{background:linear-gradient(135deg,var(--emerald),#047857);color:#fff;border-color:transparent}
+.wc-no.sel{background:linear-gradient(135deg,var(--gold),#b45309);color:#fff;border-color:transparent}
+/* COMMUTE */
+.commute-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}
+.commute-btn{border:1px solid #e5e7eb;border-radius:13px;padding:9px 5px;background:#fff;font-size:11.5px;font-weight:800;color:#374151;cursor:pointer;text-align:center}
+.commute-btn.sel{background:linear-gradient(135deg,var(--indigo),var(--navy));color:#fff;border-color:transparent}
+.commute-icon{font-size:20px;display:block;margin-bottom:2px}
+/* MIDDAY */
+.midday-card{margin:0 16px 16px;padding:16px;border-radius:26px;background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #c7d2fe;box-shadow:0 6px 18px rgba(55,48,163,.07)}
+.midday-card h2{color:var(--navy);margin-bottom:6px;font-size:17px}
+.midday-quote{font-size:13.5px;color:#374151;line-height:1.6;font-style:italic;margin-bottom:9px;padding:10px;background:rgba(255,255,255,.6);border-radius:13px;border-left:3px solid var(--indigo)}
+.textarea-field{width:100%;border:1px solid #c7d2fe;border-radius:14px;padding:11px;margin-top:7px;font-family:inherit;font-size:14px;background:#fff;min-height:78px;resize:vertical;color:#111827}
+.textarea-field:focus{outline:2px solid var(--indigo);border-color:transparent}
+/* WINS */
+.wins-card{margin:0 16px 16px;padding:16px;border-radius:26px;background:linear-gradient(135deg,#fefce8,#fef3c7);border:1px solid #fcd34d;box-shadow:0 7px 22px rgba(217,119,6,.09)}
+.wins-card h2{color:#92400e;margin-bottom:4px;font-size:17px}
+.win-cat-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.win-cat-btn{border:1.5px solid #fcd34d;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.6);color:#92400e;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap}
+.win-cat-btn.active{background:linear-gradient(135deg,var(--gold),#b45309);color:#fff;border-color:transparent}
+.win-suggest-box{background:rgba(255,255,255,.75);border:1.5px solid rgba(245,158,11,.3);border-radius:18px;padding:14px;margin-bottom:11px;min-height:84px;display:flex;align-items:center;gap:13px}
+.wsg-icon{font-size:34px;flex-shrink:0}
+.wsg-text{font-size:14px;font-weight:900;color:#78350f;line-height:1.35}
+.wsg-cat{font-size:11px;color:#92400e;margin-top:3px;font-weight:800}
+.win-action-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.win-gen-btn{border:none;border-radius:15px;padding:12px;background:linear-gradient(135deg,var(--gold),#b45309);color:#fff;font-weight:950;font-size:14px;cursor:pointer}
+.win-log-btn{border:none;border-radius:15px;padding:12px;background:linear-gradient(135deg,var(--indigo),var(--navy));color:#fff;font-weight:950;font-size:14px;cursor:pointer}
+.win-log-btn:disabled{opacity:.4;cursor:not-allowed}
+.win-type-row{display:flex;gap:7px;align-items:center;margin-bottom:14px}
+.win-type-row input{flex:1;border:1.5px solid #fcd34d;border-radius:13px;padding:9px 11px;font-size:14px;background:rgba(255,255,255,.75);color:#111827}
+.win-type-row button{border:none;border-radius:13px;padding:9px 13px;background:linear-gradient(135deg,var(--gold),#b45309);color:#fff;font-weight:950;cursor:pointer}
+.win-list{display:flex;flex-direction:column;gap:7px;max-height:270px;overflow-y:auto}
+.win-item{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.7);border-radius:13px;padding:9px 11px;border:1px solid rgba(245,158,11,.2);animation:winPop .3s ease}
+@keyframes winPop{from{transform:translateY(-6px);opacity:0}to{transform:translateY(0);opacity:1}}
+.wi-icon{font-size:19px;flex-shrink:0}
+.wi-text{font-size:13px;font-weight:800;color:#78350f;flex:1;min-width:0}
+.wi-day{font-size:11px;color:#92400e;white-space:nowrap}
+.wi-del{border:none;background:transparent;color:#d97706;font-size:16px;cursor:pointer;padding:0 2px;flex-shrink:0}
+/* REFLECTION */
+.reflect-card{margin:0 16px 16px;background:var(--card);border-radius:26px;padding:16px;box-shadow:0 10px 26px rgba(0,0,0,.06)}
+.reflect-card h2{color:var(--navy);margin-bottom:9px;font-size:17px}
+.day-score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:9px 0}
+.score-item{background:linear-gradient(135deg,#eef2ff,#fefce8);border:1px solid #c7d2fe;border-radius:14px;padding:11px;text-align:center}
+.si-num{font-size:21px;font-weight:950;color:var(--navy)}
+.si-label{font-size:10px;color:var(--indigo);font-weight:900;margin-top:2px}
+.summary-btn{width:100%;border:none;border-radius:16px;padding:12px;background:linear-gradient(135deg,var(--indigo),var(--navy));color:#fff;font-weight:950;font-size:14px;margin-top:11px;cursor:pointer}
+/* FUN CARDS */
+.fun-card{margin:0 16px 16px;padding:16px;border-radius:26px;box-shadow:0 7px 22px rgba(0,0,0,.06)}
+.fun-card.luck{background:linear-gradient(135deg,#ecfdf5,#fefce8);border:1px solid #6ee7b7}
+.fun-card.crazy{background:linear-gradient(135deg,#fdf4ff,#fef3c7);border:1px solid #e9d5ff}
+
+.future-card{margin:0 16px 16px;padding:16px;border-radius:26px;background:linear-gradient(135deg,#eef2ff,#fdf4ff);border:1px solid #c7d2fe;box-shadow:0 7px 22px rgba(55,48,163,.08)}
+.future-card h2{color:var(--navy);font-size:17px;margin-bottom:5px}
+.future-sub{font-size:13px;color:#4b5563;line-height:1.45;margin-bottom:10px}
+.future-out{background:rgba(255,255,255,.78);border-radius:18px;padding:15px;margin:10px 0;font-size:14px;font-weight:800;color:#1e293b;line-height:1.55;min-height:100px;border-left:4px solid var(--violet);display:none}
+.future-out.show{display:block}
+.future-tag{display:inline-block;font-size:11px;font-weight:950;color:#5b21b6;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:999px;padding:4px 10px;margin-bottom:8px}
+.future-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.future-btn{border:none;border-radius:15px;padding:12px;font-weight:950;font-size:13px;cursor:pointer}
+.future-primary{background:linear-gradient(135deg,var(--violet),#4c1d95);color:#fff}
+.future-secondary{background:rgba(255,255,255,.75);color:var(--navy);border:1px solid #c7d2fe}
+.fun-title-luck{color:var(--emerald);font-size:17px;margin-bottom:5px}
+.fun-title-crazy{color:#7c3aed;font-size:17px;margin-bottom:5px}
+.fun-out{background:rgba(255,255,255,.75);border-radius:14px;padding:13px;margin:9px 0;font-size:14px;font-weight:800;color:#1e293b;line-height:1.5;font-style:italic;display:none}
+.fun-out.show{display:block}
+.fun-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.fun-btn{border:none;border-radius:14px;padding:11px;font-weight:950;font-size:13px;cursor:pointer}
+.luck-btn{background:linear-gradient(135deg,var(--emerald),#047857);color:#fff}
+.crazy-btn{background:linear-gradient(135deg,var(--violet),#4c1d95);color:#fff}
+.copy-btn{background:rgba(255,255,255,.7);color:var(--navy);border:1px solid #e5e7eb}
+/* POPUP */
+#taskPopup{position:fixed;bottom:108px;left:50%;transform:translateX(-50%) translateY(20px);z-index:99999;max-width:340px;width:calc(100% - 32px);background:rgba(255,255,255,.97);border-radius:22px;box-shadow:0 18px 46px rgba(26,31,94,.2);padding:16px 16px 13px;display:flex;gap:13px;align-items:flex-start;border-left:5px solid var(--indigo);opacity:0;pointer-events:none;transition:opacity .34s,transform .34s cubic-bezier(.34,1.56,.64,1)}
+#taskPopup.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#taskPopup.hide{opacity:0;transform:translateX(-50%) translateY(16px)}
+.tp-icon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--indigo),var(--navy));display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.tp-body{flex:1;min-width:0}
+.tp-task{font-size:12px;font-weight:900;color:var(--indigo);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-quote{font-size:14px;font-weight:800;color:#1e293b;line-height:1.4}
+.tp-author{font-size:11px;color:#6b7280;margin-top:3px;font-style:italic}
+.tp-close{border:none;background:transparent;font-size:18px;color:#9ca3af;cursor:pointer;padding:0;line-height:1;flex-shrink:0;align-self:flex-start}
+.tp-bar{position:absolute;bottom:0;left:0;height:3px;background:linear-gradient(90deg,var(--indigo),var(--gold-b));border-radius:0 0 0 22px;animation:tpBar 4s linear forwards}
+@keyframes tpBar{from{width:100%}to{width:0}}
+#taskPopup.cat-spiritual{border-left-color:#7c3aed}
+#taskPopup.cat-spiritual .tp-icon{background:linear-gradient(135deg,#7c3aed,#4c1d95)}
+#taskPopup.cat-spiritual .tp-task{color:#7c3aed}
+#taskPopup.cat-study{border-left-color:var(--gold)}
+#taskPopup.cat-study .tp-icon{background:linear-gradient(135deg,var(--gold),#b45309)}
+#taskPopup.cat-study .tp-task{color:#92400e}
+#taskPopup.cat-social{border-left-color:var(--emerald)}
+#taskPopup.cat-social .tp-icon{background:linear-gradient(135deg,var(--emerald),#047857)}
+#taskPopup.cat-social .tp-task{color:var(--emerald)}
+#taskPopup.cat-class{border-left-color:var(--violet)}
+#taskPopup.cat-class .tp-icon{background:linear-gradient(135deg,var(--violet),#4c1d95)}
+#taskPopup.cat-class .tp-task{color:#5b21b6}
+/* OVERLAYS */
+.overlay-bg{position:fixed;inset:0;background:rgba(26,31,94,.22);backdrop-filter:blur(5px);z-index:99990;display:none}
+.overlay-bg.show{display:block}
+.opening-overlay{position:fixed;inset:0;background:rgba(26,31,94,.46);backdrop-filter:blur(12px);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}
+.opening-overlay.hide{display:none}
+.opening-card{background:rgba(255,255,255,.97);border-radius:30px;padding:26px;text-align:center;max-width:360px;width:100%;box-shadow:0 18px 52px rgba(0,0,0,.2)}
+.oc-emoji{font-size:50px;margin-bottom:11px}
+.oc-title{font-size:23px;color:var(--navy);font-weight:800;margin-bottom:7px}
+.oc-text{font-size:15px;line-height:1.65;color:#4b5563;margin-bottom:17px}
+.side-menu{position:fixed;left:0;top:0;bottom:0;width:82%;max-width:316px;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);z-index:99991;border-top-right-radius:24px;border-bottom-right-radius:24px;box-shadow:16px 0 46px rgba(0,0,0,.14);padding:16px 13px;overflow-y:auto;transform:translateX(-105%);transition:transform .25s ease}
+.side-menu.show{transform:translateX(0)}
+.side-close{border:none;width:40px;height:40px;border-radius:50%;background:#eef2ff;color:var(--navy);font-size:21px;cursor:pointer}
+.side-title{font-size:16px;font-weight:950;color:var(--navy);margin:13px 7px 14px}
+.menu-section{font-size:11px;color:var(--indigo);text-transform:uppercase;letter-spacing:1px;font-weight:950;margin:14px 7px 7px}
+.menu-item{width:100%;border:none;background:transparent;display:flex;align-items:center;gap:11px;padding:11px 9px;border-radius:14px;color:#1e293b;font-size:14px;font-weight:800;text-align:left;cursor:pointer}
+.menu-item:hover{background:linear-gradient(135deg,#eef2ff,#fefce8)}
+.menu-icon{font-size:20px;width:24px;text-align:center}
+.notif-panel{position:fixed;right:11px;top:82px;width:calc(100% - 22px);max-width:386px;background:rgba(255,255,255,.97);backdrop-filter:blur(20px);z-index:99992;border-radius:24px;box-shadow:0 18px 52px rgba(0,0,0,.16);padding:15px;display:none}
+.notif-panel.show{display:block}
+.np-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.np-head h3{font-size:17px;color:var(--navy)}
+.notif-item{display:grid;grid-template-columns:46px 1fr auto;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid #eef2ff}
+.ni-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:#eef2ff;border:1px solid #c7d2fe}
+.ni-title{font-size:13px;font-weight:950;color:#1e293b}
+.ni-body{font-size:12px;color:#4b5563;line-height:1.3;margin-top:1px}
+.ni-time{font-size:10px;color:#9ca3af;white-space:nowrap}
+.ni-dot{width:7px;height:7px;border-radius:50%;background:var(--indigo);margin:4px auto 0}
+.notif-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+.na-btn{border:none;border-radius:13px;padding:10px 7px;font-size:12px;font-weight:900;background:linear-gradient(135deg,#eef2ff,#fefce8);color:var(--navy);cursor:pointer}
+.na-btn.primary{background:linear-gradient(135deg,var(--indigo),var(--navy));color:#fff}
+.summary-overlay{position:fixed;inset:0;background:rgba(26,31,94,.34);backdrop-filter:blur(10px);z-index:99999;display:none;align-items:flex-end;justify-content:center;padding:20px}
+.summary-overlay.show{display:flex}
+.summary-card{background:rgba(255,255,255,.97);border-radius:30px 30px 0 0;padding:22px;width:100%;max-width:430px;max-height:82vh;overflow-y:auto;box-shadow:0 -8px 38px rgba(0,0,0,.18)}
+.summary-card h2{color:var(--navy);font-size:19px;margin-bottom:13px}
+.sum-section{margin-bottom:13px}
+.sum-section h3{font-size:12px;color:var(--indigo);font-weight:900;text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px}
+.sum-task{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid #f3f4f6;font-size:13px;color:#374151}
+.st-done{color:var(--emerald)}
+.primary-btn{border:none;border-radius:999px;padding:12px 21px;background:linear-gradient(135deg,var(--indigo),var(--navy));color:#fff;font-weight:950;font-size:14px;cursor:pointer;box-shadow:0 6px 16px rgba(55,48,163,.24)}
+.confetti-dot{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;animation:cFall 1s ease forwards}
+@keyframes cFall{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(58px) scale(.4);opacity:0}}
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-top-left-radius:22px;border-top-right-radius:22px;box-shadow:0 -7px 26px rgba(0,0,0,.09);display:grid;grid-template-columns:repeat(6,1fr);padding:9px 5px 13px;z-index:30}
+.bottom-nav button{border:none;background:transparent;color:var(--indigo);font-size:20px;font-weight:900;cursor:pointer}
+.bottom-nav span{display:block;font-size:10px;margin-top:2px;color:var(--navy)}
+
+.future-card{margin:0 16px 16px;padding:16px;border-radius:26px;background:linear-gradient(135deg,#eef2ff,#fdf4ff);border:1px solid #c4b5fd;box-shadow:0 7px 22px rgba(55,48,163,.08)}
+.future-card h2{color:var(--navy);font-size:17px;margin-bottom:5px}
+.future-card p{font-size:13px;color:#4c1d95;margin-bottom:9px;line-height:1.45}
+.future-out{background:rgba(255,255,255,.78);border-radius:16px;padding:14px;margin:9px 0;font-size:14px;font-weight:800;color:#1e293b;line-height:1.55;font-style:italic;display:none;border-left:4px solid var(--violet)}
+.future-out.show{display:block}
+.future-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.future-btn{border:none;border-radius:14px;padding:11px;font-weight:950;font-size:13px;cursor:pointer}
+.future-main{background:linear-gradient(135deg,var(--violet),#4c1d95);color:#fff}
+.future-secret{background:linear-gradient(135deg,var(--indigo),var(--navy));color:#fff}
+.future-copy{background:rgba(255,255,255,.75);color:var(--navy);border:1px solid #e5e7eb}
+
+@media(max-width:380px){.task-row{grid-template-columns:38px 56px 10px 1fr 23px}.task-title{font-size:13px}}
+</style>
+</head>
+<body>
+<!-- OPENING OVERLAY -->
+<div class="opening-overlay" id="openingOverlay">
+  <div class="opening-card">
+    <div class="oc-emoji">📚</div>
+    <div class="oc-title">Week 10 · New Semester</div>
+    <p class="oc-text">You took Week 9 to breathe. Now Week 10 begins — Financial Management becomes the academic priority, Business Research Methods stays current, FMVA remains in maintenance mode, and work stays protected. بِسْمِ اللهِ — focused, balanced, and sustainable.</p>
+    <button class="primary-btn" onclick="document.getElementById('openingOverlay').classList.add('hide');localStorage.setItem('w10opened','1')">Start Week 10 📚</button>
+  </div>
+</div>
+
+<!-- SIDE MENU -->
+<div class="overlay-bg" id="sideOverlay" onclick="closeMenu()"></div>
+<aside class="side-menu" id="sideMenu">
+  <button class="side-close" onclick="closeMenu()">×</button>
+  <div class="side-title">Week 10 · Semester Launch 🎯</div>
+  <div class="menu-section">Navigate</div>
+  <button class="menu-item" onclick="closeMenu();scrollTop()"><span class="menu-icon">🏠</span>Home</button>
+  <button class="menu-item" onclick="closeMenu();scrollTo('.week-overview')"><span class="menu-icon">📊</span>Week Overview</button>
+  <button class="menu-item" onclick="closeMenu();scrollTo('.main-card')"><span class="menu-icon">☀️</span>Today's Plan</button>
+  <div class="menu-section">Track</div>
+  <button class="menu-item" onclick="closeMenu();scrollTo('#waterCard')"><span class="menu-icon">💧</span>Water Tracker</button>
+  <button class="menu-item" onclick="closeMenu();scrollTo('#spiritCard')"><span class="menu-icon">🙏</span>Prayer Tracker</button>
+  <button class="menu-item" onclick="closeMenu();scrollTo('#winsCard')"><span class="menu-icon">🏆</span>Quick Wins</button>
+  <div class="menu-section">Reflect</div>
+  <button class="menu-item" onclick="closeMenu();scrollTo('#reflectCard')"><span class="menu-icon">📝</span>Day Reflection</button>
+  <button class="menu-item" onclick="closeMenu();scrollTo('#middayCard')"><span class="menu-icon">🌿</span>Mid-day Check-in</button>
+  <button class="menu-item" onclick="closeMenu();scrollTo('#futureSelfCard')"><span class="menu-icon">🔮</span>Future Self Messages</button>
+  <div class="menu-section">Fun</div>
+  <button class="menu-item" onclick="closeMenu();scrollTo('#luckCard')"><span class="menu-icon">🍀</span>Check Your Luck</button>
+  <button class="menu-item" onclick="closeMenu();scrollTo('#crazyCard')"><span class="menu-icon">🎲</span>Crazy Idea</button>
+  <button class="menu-item" onclick="closeMenu();scrollTo('#futureSelfCard')"><span class="menu-icon">🔮</span>Future Self</button>
+</aside>
+
+<!-- NOTIFICATIONS -->
+<div class="overlay-bg" id="notifOverlay" onclick="closeNotif()"></div>
+<section class="notif-panel" id="notifPanel">
+  <div class="np-head"><h3>📚 Reminders</h3><button class="na-btn" onclick="closeNotif()" style="padding:5px 11px">Close</button></div>
+  <div class="notif-item"><div class="ni-icon">📘</div><div><div class="ni-title">Financial Management morning block</div><div class="ni-body">Before commute. 45 min. Finance first this week.</div></div><div><div class="ni-time">5:50 AM</div><div class="ni-dot"></div></div></div>
+  <div class="notif-item"><div class="ni-icon">🚪</div><div><div class="ni-title">Leave work at 5 PM</div><div class="ni-body">Wed: class at 6. Other days: protect the MBA/FMVA evening block.</div></div><div><div class="ni-time">5:00 PM</div><div class="ni-dot"></div></div></div>
+  <div class="notif-item"><div class="ni-icon">💻</div><div><div class="ni-title">Business Research Methods</div><div class="ni-body">Wednesday 6–9 PM. Online. Be at laptop 5:55 PM.</div></div><div><div class="ni-time">Wed 6 PM</div><div class="ni-dot"></div></div></div>
+  <div class="notif-item"><div class="ni-icon">🎓</div><div><div class="ni-title">Financial Management class — leave 7:30 AM</div><div class="ni-body">Saturday. 1 hr commute. Class 8:30 AM sharp.</div></div><div><div class="ni-time">Sat 7:30</div><div class="ni-dot"></div></div></div>
+  <div class="notif-actions">
+    <button class="na-btn primary" onclick="reqNotif()">Enable 🔔</button>
+    <button class="na-btn" onclick="closeNotif()">Close</button>
+  </div>
+  <p id="notifStatus" style="margin-top:9px;font-size:12px;font-weight:800;color:var(--indigo)"></p>
+</section>
+
+<!-- SUMMARY OVERLAY -->
+<div class="summary-overlay" id="summaryOverlay">
+  <div class="summary-card">
+    <h2>📋 Today's Summary</h2>
+    <div id="summaryContent"></div>
+    <button class="primary-btn" style="width:100%;margin-top:13px" onclick="document.getElementById('summaryOverlay').classList.remove('show')">Close</button>
+  </div>
+</div>
+
+<!-- TASK POPUP -->
+<div id="taskPopup" role="status" aria-live="polite">
+  <div class="tp-icon" id="tpIcon">✅</div>
+  <div class="tp-body">
+    <div class="tp-task" id="tpTask">Task completed</div>
+    <div class="tp-quote" id="tpQuote">Keep going, Hadeer.</div>
+    <div class="tp-author" id="tpAuthor"></div>
+  </div>
+  <button class="tp-close" onclick="closePopup()">×</button>
+</div>
+
+<div class="app">
+
+<!-- HEADER -->
+<header class="focus-head">
+  <div class="topbar">
+    <button class="circle-btn" onclick="openMenu()">☰</button>
+    <button class="circle-btn bell-btn" onclick="openNotif()">🔔<span class="notif-badge" id="notifBadge">4</span></button>
+  </div>
+  <div class="hello">
+    <h1>Hi, Hadeer 📚</h1>
+    <p>Week 10 · Semester Launch · Focus Mode</p>
+  </div>
+  <div class="week-badge">🎓 21 Jun – 27 Jun 2026 · Semester Launch Week</div>
+</header>
+
+<!-- DATE CARD -->
+<section class="date-card">
+  <div class="date-grid">
+    <div class="date-cell"><div class="date-icon">🗓️</div><div><b id="gregDate">21 Jun 2026</b><span id="gregDay">Sunday</span></div></div>
+    <div class="date-cell hijri"><div class="date-icon">🌙</div><div><b id="hijriDate">6 Muharram</b><span id="hijriYear">1448 AH</span></div></div>
+  </div>
+  <div class="clock">🕐 <span id="clockNow">--:--</span> · Cairo, Egypt</div>
+</section>
+
+<!-- BANNER -->
+<section class="focus-banner">
+  <div class="bn-icon">📖</div>
+  <p id="bannerQuote">A new semester is a new door. You are the one who decided to walk through it, Hadeer.</p>
+</section>
+
+<!-- SEMESTER ALERT -->
+<section class="semester-alert">
+  <h3>🎓 New Semester Classes This Week</h3>
+  <div class="class-pill">
+    <div class="cp-day">SATURDAY · In-person · Masr el Gededa</div>
+    <div class="cp-name">📊 Financial Management</div>
+    <div class="cp-note">Leave home 7:30 AM · 1 hr commute · Class 8:30–11:30 · Friends until 2 PM · Home ~3 PM</div>
+  </div>
+  <div class="class-pill" style="margin-bottom:0">
+    <div class="cp-day">WEDNESDAY · Online · No commute</div>
+    <div class="cp-name">📋 Business Research Methods for Managers</div>
+    <div class="cp-note">6:00–9:00 PM · Be at laptop by 5:55 PM · Review notes immediately after</div>
+  </div>
+</section>
+
+<!-- WEEK OVERVIEW -->
+<section class="week-overview">
+  <h2>📊 Week 10 at a Glance</h2>
+  <div class="week-stat-grid">
+    <div class="week-stat"><div class="ws-num" id="totalDone">0</div><div class="ws-label">Tasks Done</div></div>
+    <div class="week-stat"><div class="ws-num" id="studyHrs">0h</div><div class="ws-label">Study Hours</div></div>
+    <div class="week-stat"><div class="ws-num" id="classCount">0/2</div><div class="ws-label">Classes</div></div>
+  </div>
+</section>
+
+<!-- TABS -->
+<nav class="tabs">
+  <button class="tab-btn active" data-day="sun"><span>Sun</span><small>21 Jun 💼</small></button>
+  <button class="tab-btn class-day" data-day="mon"><span>Mon</span><small>22 Jun 🥐</small></button>
+  <button class="tab-btn" data-day="tue"><span>Tue</span><small>23 Jun 🔥</small></button>
+  <button class="tab-btn class-day" data-day="wed"><span>Wed</span><small>24 Jun 💻</small></button>
+  <button class="tab-btn" data-day="thu"><span>Thu</span><small>25 Jun 🏁</small></button>
+  <button class="tab-btn weekend" data-day="fri"><span>Fri</span><small>26 Jun 🕌</small></button>
+  <button class="tab-btn weekend class-day" data-day="sat"><span>Sat</span><small>27 Jun 🎓</small></button>
+</nav>
+
+<main class="main-card">
+    <!-- SUN 💼 -->
+    <section class="day-panel" id="panel-sun">
+      <div class="today-title">
+        <div><h2>Sunday 💼</h2><p>21 Jun 2026 · <span class="hijri-inline" data-date="2026-06-21"></span></p></div>
+        <button class="mode-pill">🎓 Semester Launch</button>
+      </div>
+      <div class="hero-task">
+        <div class="hero-icon">📊</div>
+        <div><span>Finance first this week 🎓</span><h3>Financial Management + Work + Semester Prep</h3><p>Week 10 opens with the right priority order: Work, Financial Management, Business Research Methods, then FMVA maintenance.</p></div>
+        <div class="hero-count">focus</div>
+      </div>
+      <div class="quick-grid">
+        <button onclick="scrollTo('#waterCard')">💧<span>Water</span></button>
+        <button onclick="scrollTo('#spiritCard')">🙏<span>Prayers</span></button>
+        <button onclick="scrollTo('#winsCard')">🏆<span>Wins</span></button>
+        <button onclick="scrollTo('#reflectCard')">📝<span>Reflect</span></button>
+      </div>
+      <div class="now-next">
+        <div><b>Morning 📊</b><span>Financial Management 45 min</span></div>
+        <div><b>Evening 📊</b><span>Financial Management 1.5 hrs + prep</span></div>
+      </div>
+      <div class="progress-label">Sun progress</div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="prog-sun" style="width:0%"></div></div>
+      <div class="class-strip"><div class="cs-icon">📊</div><div><div class="cs-text">Financial Management is the academic priority</div><div class="cs-note">Target 5–6 hrs this week. FMVA moves to maintenance mode: 3–4 hrs only.</div></div></div>
+      <div class="timeline">
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="sun"><div class="task-icon">📖</div><div class="task-time">4:08 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Fajr Prayer & Back to Rest</div><div class="task-note">Pray on time, then rest again until the 5:15 AM wake-up if possible.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="sun"><div class="task-icon">🚿</div><div class="task-time">5:15 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Wake Up Again, Wudu & Shower</div><div class="task-note">Fajr is already done. Now wake for the day with intention, not pressure.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row study"><input type="checkbox" class="task-check" data-day="sun"><div class="task-icon">📊</div><div class="task-time">5:50 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Financial Management — 45 min</div><div class="task-note">Chapter 1 overview: finance sector, forms of business, securities markets, governance.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="sun"><div class="task-icon">👔</div><div class="task-time">6:40 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Prepare for Work</div><div class="task-note">Breakfast, bag, and work readiness.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="sun"><div class="task-icon">🚗</div><div class="task-time">7:45 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Commute to Work — 1 hr</div><div class="task-note">Use commute for light review or quiet zekr.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="sun"><div class="task-icon">💼</div><div class="task-time">9:00 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Work — 9 to 5</div><div class="task-note">Professional execution. Work remains priority #1.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="sun"><div class="task-icon">🙏</div><div class="task-time">12:57 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Dhuhr Prayer</div><div class="task-note">Pause and reset.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="sun"><div class="task-icon">🙏</div><div class="task-time">4:32 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Asr Prayer</div><div class="task-note">Protect calm before leaving work.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="sun"><div class="task-icon">🚌</div><div class="task-time">5:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Commute Home — 1 hr</div><div class="task-note">Mentally set tonight’s Financial Management objective.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="sun"><div class="task-icon">🍽️</div><div class="task-time">6:15 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Dinner + Reset</div><div class="task-note">Eat, rest, then study.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="sun"><div class="task-icon">🌅</div><div class="task-time">7:59 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Maghrib Prayer</div><div class="task-note">Pray before the deep study block.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row study"><input type="checkbox" class="task-check" data-day="sun"><div class="task-icon">📊</div><div class="task-time">8:10 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Financial Management Focus Session — 1 hr</div><div class="task-note">After Maghrib: complete Chapter 1 summary notes and identify concepts for next class.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row study"><input type="checkbox" class="task-check" data-day="sun"><div class="task-icon">📋</div><div class="task-time">9:10 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Semester Prep — 20 min</div><div class="task-note">Quick check only: Business Research Methods and Saturday Financial Management requirements.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="sun"><div class="task-icon">🌙</div><div class="task-time">9:33 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Isha + Devices Off</div><div class="task-note">Close the day. Start sleep buffer now.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="sun"><div class="task-icon">😴</div><div class="task-time">10:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Sleep — Protected 7+ hrs</div><div class="task-note">Devices off 9:45 PM. Sleep by 10:00 PM. Wake 5:15 AM — real 7+ hours, not theoretical sleep.</div></div><div class="custom-cb"></div></label>
+      </div>
+    </section>
+    <!-- MON 🥐 -->
+    <section class="day-panel" id="panel-mon">
+      <div class="today-title">
+        <div><h2>Monday 🥐</h2><p>22 Jun 2026 · <span class="hijri-inline" data-date="2026-06-22"></span></p></div>
+        <button class="mode-pill">🤝 Breakfast + Work</button>
+      </div>
+      <div class="hero-task" style="background:linear-gradient(135deg,#ecfdf5,#fefce8);border-color:#6ee7b7">
+        <div class="hero-icon">🥐</div>
+        <div><span>Social life counts 🤝</span><h3>Friend Breakfast + Work + FMVA Maintenance</h3><p>A full life day: friend breakfast, work, one focused FMVA hour, then short finance notes review.</p></div>
+        <div class="hero-count">focus</div>
+      </div>
+      <div class="quick-grid">
+        <button onclick="scrollTo('#waterCard')">💧<span>Water</span></button>
+        <button onclick="scrollTo('#spiritCard')">🙏<span>Prayers</span></button>
+        <button onclick="scrollTo('#winsCard')">🏆<span>Wins</span></button>
+        <button onclick="scrollTo('#reflectCard')">📝<span>Reflect</span></button>
+      </div>
+      <div class="now-next">
+        <div><b>Leave 🛤️</b><span>6:30 AM sharp</span></div>
+        <div><b>Evening 📘</b><span>FMVA 1 hr + Finance notes</span></div>
+      </div>
+      <div class="progress-label">Mon progress</div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="prog-mon" style="width:0%"></div></div>
+      <div class="social-strip"><div class="ss-icon">🥐</div><div><div class="ss-text">Friend Breakfast</div><div class="ss-note">Leave home 6:30 AM · breakfast 7:30–9:00 AM · then go to work.</div></div></div>
+      <div class="timeline">
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="mon"><div class="task-icon">📖</div><div class="task-time">4:08 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Fajr Prayer & Back to Rest</div><div class="task-note">Pray on time, then rest again until 5:15 AM. Early morning, calm heart.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="mon"><div class="task-icon">⏰</div><div class="task-time">5:15 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Wake Up Again — Breakfast Day</div><div class="task-note">Fajr is already done. Now get ready without rushing.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="mon"><div class="task-icon">👔</div><div class="task-time">6:15 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Get Ready & Leave Home by 6:30</div><div class="task-note">One-hour commute to the restaurant.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row social"><input type="checkbox" class="task-check" data-day="mon"><div class="task-icon">🥐</div><div class="task-time">7:30 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Breakfast with Friend — 1.5 hrs</div><div class="task-note">Real connection. Phone away as much as possible.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="mon"><div class="task-icon">🚶</div><div class="task-time">9:00 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Head to Work from Restaurant</div><div class="task-note">Go straight to work.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="mon"><div class="task-icon">💼</div><div class="task-time">9:30 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Work — until 5 PM</div><div class="task-note">Full presence after a good morning.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="mon"><div class="task-icon">🙏</div><div class="task-time">12:57 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Dhuhr Prayer</div><div class="task-note">Midday reset.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="mon"><div class="task-icon">🙏</div><div class="task-time">4:32 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Asr Prayer</div><div class="task-note">Almost home time.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="mon"><div class="task-icon">🚌</div><div class="task-time">5:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Commute Home — 1 hr</div><div class="task-note">Light audio only. You had an early morning.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="mon"><div class="task-icon">🍽️</div><div class="task-time">6:15 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Dinner + Rest</div><div class="task-note">Small buffer before study.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="mon"><div class="task-icon">🌅</div><div class="task-time">7:59 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Maghrib Prayer</div><div class="task-note">Reset before study.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row study"><input type="checkbox" class="task-check" data-day="mon"><div class="task-icon">📘</div><div class="task-time">8:10 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">FMVA Maintenance — 45 min</div><div class="task-note">After Maghrib: keep the certificate moving without stealing the week from MBA.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row study"><input type="checkbox" class="task-check" data-day="mon"><div class="task-icon">📊</div><div class="task-time">9:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Financial Management Notes — 25 min</div><div class="task-note">Review Sunday’s notes and prepare one question for class. Stop before Isha.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="mon"><div class="task-icon">🌙</div><div class="task-time">9:33 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Isha + Devices Off</div><div class="task-note">Start sleep buffer.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="mon"><div class="task-icon">😴</div><div class="task-time">10:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Sleep — Protected 7+ hrs</div><div class="task-note">Devices off 9:45 PM. Sleep by 10:00 PM. Wake 5:15 AM — real 7+ hours, not theoretical sleep.</div></div><div class="custom-cb"></div></label>
+      </div>
+    </section>
+    <!-- TUE 🔥 -->
+    <section class="day-panel" id="panel-tue">
+      <div class="today-title">
+        <div><h2>Tuesday 🔥</h2><p>23 Jun 2026 · <span class="hijri-inline" data-date="2026-06-23"></span></p></div>
+        <button class="mode-pill">📊 Finance Power Night</button>
+      </div>
+      <div class="hero-task">
+        <div class="hero-icon">📊</div>
+        <div><span>Finance priority day 💪</span><h3>Financial Management Power Night</h3><p>No special events. Use the cleanest evening of the week for Financial Management, not FMVA.</p></div>
+        <div class="hero-count">focus</div>
+      </div>
+      <div class="quick-grid">
+        <button onclick="scrollTo('#waterCard')">💧<span>Water</span></button>
+        <button onclick="scrollTo('#spiritCard')">🙏<span>Prayers</span></button>
+        <button onclick="scrollTo('#winsCard')">🏆<span>Wins</span></button>
+        <button onclick="scrollTo('#reflectCard')">📝<span>Reflect</span></button>
+      </div>
+      <div class="now-next">
+        <div><b>Morning 📊</b><span>Financial Management 45 min</span></div>
+        <div><b>Tonight 📊</b><span>Financial Management 2 hrs</span></div>
+      </div>
+      <div class="progress-label">Tue progress</div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="prog-tue" style="width:0%"></div></div>
+      
+      <div class="timeline">
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="tue"><div class="task-icon">📖</div><div class="task-time">4:08 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Fajr Prayer & Back to Rest</div><div class="task-note">Pray on time, then rest again until the 5:15 AM wake-up if possible.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="tue"><div class="task-icon">🚿</div><div class="task-time">5:15 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Wake Up Again & Shower</div><div class="task-note">Fajr is already done. Finance power day starts calmly.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row study"><input type="checkbox" class="task-check" data-day="tue"><div class="task-icon">📊</div><div class="task-time">5:50 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Financial Management — 45 min</div><div class="task-note">Read ahead: Time Value of Money foundations.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="tue"><div class="task-icon">👔</div><div class="task-time">6:40 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Prepare for Work</div><div class="task-note">Breakfast + ready.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="tue"><div class="task-icon">🚗</div><div class="task-time">7:45 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Commute to Work — 1 hr</div><div class="task-note">Light mental review of finance concepts.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="tue"><div class="task-icon">💼</div><div class="task-time">9:00 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Work — 9 to 5</div><div class="task-note">Execute cleanly. Tonight is for finance.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="tue"><div class="task-icon">🙏</div><div class="task-time">12:57 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Dhuhr Prayer</div><div class="task-note">Reset.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="tue"><div class="task-icon">🙏</div><div class="task-time">4:33 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Asr Prayer</div><div class="task-note">Close the workday.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="tue"><div class="task-icon">🚌</div><div class="task-time">5:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Commute Home — 1 hr</div><div class="task-note">Protect energy for 2-hour finance block.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="tue"><div class="task-icon">🍽️</div><div class="task-time">6:15 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Dinner + Reset</div><div class="task-note">No screens if possible.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="tue"><div class="task-icon">🌅</div><div class="task-time">7:59 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Maghrib Prayer</div><div class="task-note">Then deep work.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row study"><input type="checkbox" class="task-check" data-day="tue"><div class="task-icon">📊</div><div class="task-time">8:15 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Financial Management Practice — 1 hr 10 min</div><div class="task-note">After Maghrib: Time Value of Money concepts, formulas, and 3 practice problems.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="tue"><div class="task-icon">🌙</div><div class="task-time">9:33 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Isha + Devices Off</div><div class="task-note">Stop on time. Sleep supports learning.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="tue"><div class="task-icon">😴</div><div class="task-time">10:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Sleep — Protected 7+ hrs</div><div class="task-note">Devices off 9:45 PM. Sleep by 10:00 PM. Wake 5:15 AM — real 7+ hours, not theoretical sleep.</div></div><div class="custom-cb"></div></label>
+      </div>
+    </section>
+    <!-- WED 💻 -->
+    <section class="day-panel" id="panel-wed">
+      <div class="today-title">
+        <div><h2>Wednesday 💻</h2><p>24 Jun 2026 · <span class="hijri-inline" data-date="2026-06-24"></span></p></div>
+        <button class="mode-pill violet">💻 Business Research Methods</button>
+      </div>
+      <div class="hero-task" style="background:linear-gradient(135deg,#f5f3ff,#ede9fe);border-color:#c4b5fd">
+        <div class="hero-icon">📋</div>
+        <div><span>Class night 🎓</span><h3>Business Research Methods — Online 6:00–9:00 PM</h3><p>Work day plus online class. FMVA is only a short maintenance block in the morning.</p></div>
+        <div class="hero-count">focus</div>
+      </div>
+      <div class="quick-grid">
+        <button onclick="scrollTo('#waterCard')">💧<span>Water</span></button>
+        <button onclick="scrollTo('#spiritCard')">🙏<span>Prayers</span></button>
+        <button onclick="scrollTo('#winsCard')">🏆<span>Wins</span></button>
+        <button onclick="scrollTo('#reflectCard')">📝<span>Reflect</span></button>
+      </div>
+      <div class="now-next">
+        <div><b>Morning 📘</b><span>FMVA 45 min</span></div>
+        <div><b>Class 💻</b><span>6:00–9:00 PM</span></div>
+      </div>
+      <div class="progress-label">Wed progress</div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="prog-wed" style="width:0%"></div></div>
+      <div class="class-strip"><div class="cs-icon">💻</div><div><div class="cs-text">Business Research Methods — Class</div><div class="cs-note">6:00–9:00 PM · online · be at laptop 5:55 PM · 15-min summary after class.</div></div></div>
+      <div class="timeline">
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="wed"><div class="task-icon">📖</div><div class="task-time">4:08 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Fajr Prayer & Back to Rest</div><div class="task-note">Pray on time, then rest again until 5:15 AM. Class night needs energy.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="wed"><div class="task-icon">🚿</div><div class="task-time">5:15 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Wake Up Again & Shower</div><div class="task-note">Fajr is already done. Class night ahead.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row study"><input type="checkbox" class="task-check" data-day="wed"><div class="task-icon">📘</div><div class="task-time">5:50 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">FMVA Maintenance — 45 min</div><div class="task-note">One small block only. Keep momentum without overloading.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="wed"><div class="task-icon">👔</div><div class="task-time">6:40 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Prepare for Work</div><div class="task-note">Class is online tonight; keep laptop ready.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="wed"><div class="task-icon">🚗</div><div class="task-time">7:45 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Commute to Work — 1 hr</div><div class="task-note">Think through tonight’s research methods topic.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="wed"><div class="task-icon">💼</div><div class="task-time">9:00 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Work — 9 to 5</div><div class="task-note">Leave at 5 sharp. Class starts at 6.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="wed"><div class="task-icon">🙏</div><div class="task-time">12:57 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Dhuhr Prayer</div><div class="task-note">Midday reset.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="wed"><div class="task-icon">🙏</div><div class="task-time">4:33 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Asr Prayer</div><div class="task-note">Prepare to leave.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="wed"><div class="task-icon">🚌</div><div class="task-time">5:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Commute Home — 1 hr</div><div class="task-note">Head straight home and set laptop.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="wed"><div class="task-icon">☕</div><div class="task-time">5:45 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Quick Meal + Laptop Setup</div><div class="task-note">Be ready by 5:55 PM.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row class-row"><input type="checkbox" class="task-check" data-day="wed"><div class="task-icon">💻</div><div class="task-time">6:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Business Research Methods — Class</div><div class="task-note">Online class 6–9 PM. Take structured notes and capture examples.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row study"><input type="checkbox" class="task-check" data-day="wed"><div class="task-icon">📝</div><div class="task-time">9:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Class Summary — 15 min</div><div class="task-note">Write 3 takeaways and 1 question before closing laptop.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="wed"><div class="task-icon">🌙</div><div class="task-time">9:33 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Isha + Devices Off</div><div class="task-note">No extra study tonight.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="wed"><div class="task-icon">😴</div><div class="task-time">10:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Sleep — Protected 7+ hrs</div><div class="task-note">Devices off 9:45 PM. Sleep by 10:00 PM. Wake 5:15 AM — real 7+ hours, not theoretical sleep.</div></div><div class="custom-cb"></div></label>
+      </div>
+    </section>
+    <!-- THU 🏁 -->
+    <section class="day-panel" id="panel-thu">
+      <div class="today-title">
+        <div><h2>Thursday 🏁</h2><p>25 Jun 2026 · <span class="hijri-inline" data-date="2026-06-25"></span></p></div>
+        <button class="mode-pill">📊 Finance Heavy Day</button>
+      </div>
+      <div class="hero-task">
+        <div class="hero-icon">📊</div>
+        <div><span>Second finance push 🏁</span><h3>Work + Financial Management Deep Session</h3><p>Last work day. The evening belongs to Financial Management, with no extra FMVA pressure.</p></div>
+        <div class="hero-count">focus</div>
+      </div>
+      <div class="quick-grid">
+        <button onclick="scrollTo('#waterCard')">💧<span>Water</span></button>
+        <button onclick="scrollTo('#spiritCard')">🙏<span>Prayers</span></button>
+        <button onclick="scrollTo('#winsCard')">🏆<span>Wins</span></button>
+        <button onclick="scrollTo('#reflectCard')">📝<span>Reflect</span></button>
+      </div>
+      <div class="now-next">
+        <div><b>Morning 📊</b><span>Financial Management 45 min</span></div>
+        <div><b>Tonight 📊</b><span>Financial Management 2 hrs</span></div>
+      </div>
+      <div class="progress-label">Thu progress</div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="prog-thu" style="width:0%"></div></div>
+      
+      <div class="timeline">
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="thu"><div class="task-icon">📖</div><div class="task-time">4:09 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Fajr Prayer & Back to Rest</div><div class="task-note">Pray on time, then rest again until 5:15 AM. Protect the workday.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="thu"><div class="task-icon">🚿</div><div class="task-time">5:15 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Wake Up Again & Shower</div><div class="task-note">Fajr is already done. Last work day. Start clean.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row study"><input type="checkbox" class="task-check" data-day="thu"><div class="task-icon">📊</div><div class="task-time">5:50 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Financial Management — 45 min</div><div class="task-note">Review Tuesday’s Time Value of Money formulas.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="thu"><div class="task-icon">👔</div><div class="task-time">6:40 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Prepare for Work</div><div class="task-note">Last work morning of the week.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="thu"><div class="task-icon">🚗</div><div class="task-time">7:45 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Commute to Work — 1 hr</div><div class="task-note">Light review: formula meanings, not memorization only.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="thu"><div class="task-icon">💼</div><div class="task-time">9:00 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Work — 9 to 5</div><div class="task-note">Wrap work cleanly before the weekend.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="thu"><div class="task-icon">🙏</div><div class="task-time">12:57 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Dhuhr Prayer</div><div class="task-note">Pause.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="thu"><div class="task-icon">🙏</div><div class="task-time">4:33 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Asr Prayer</div><div class="task-note">Final workday reset.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="thu"><div class="task-icon">🚌</div><div class="task-time">5:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Commute Home — 1 hr</div><div class="task-note">Prepare for finance practice.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="thu"><div class="task-icon">🍽️</div><div class="task-time">6:15 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Dinner + Reset</div><div class="task-note">Fuel for study.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="thu"><div class="task-icon">🌅</div><div class="task-time">8:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Maghrib Prayer</div><div class="task-note">Then deep finance.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row study"><input type="checkbox" class="task-check" data-day="thu"><div class="task-icon">📊</div><div class="task-time">8:15 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Financial Management Practice — 1 hr 10 min</div><div class="task-note">After Maghrib: practice TVM problems and update the formula sheet.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="thu"><div class="task-icon">🌙</div><div class="task-time">9:33 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Isha + Devices Off</div><div class="task-note">Close the workweek.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="thu"><div class="task-icon">😴</div><div class="task-time">10:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Sleep — Protected 7+ hrs</div><div class="task-note">Devices off 9:45 PM. Sleep by 10:00 PM. Wake 5:15 AM — real 7+ hours, not theoretical sleep.</div></div><div class="custom-cb"></div></label>
+      </div>
+    </section>
+    <!-- FRI 🕌 -->
+    <section class="day-panel" id="panel-fri">
+      <div class="today-title">
+        <div><h2>Friday 🕌</h2><p>26 Jun 2026 · <span class="hijri-inline" data-date="2026-06-26"></span></p></div>
+        <button class="mode-pill gold">🕌 MBA Power Block</button>
+      </div>
+      <div class="hero-task" style="background:linear-gradient(135deg,#fefce8,#fef3c7);border-color:#fcd34d">
+        <div class="hero-icon">🕌</div>
+        <div><span>Sacred + strategic 🌟</span><h3>Jumu'ah + MBA Power Block</h3><p>No work. Friday becomes the academic anchor: Financial Management in the morning, Business Research Methods early afternoon, evening free.</p></div>
+        <div class="hero-count">focus</div>
+      </div>
+      <div class="quick-grid">
+        <button onclick="scrollTo('#waterCard')">💧<span>Water</span></button>
+        <button onclick="scrollTo('#spiritCard')">🙏<span>Prayers</span></button>
+        <button onclick="scrollTo('#winsCard')">🏆<span>Wins</span></button>
+        <button onclick="scrollTo('#reflectCard')">📝<span>Reflect</span></button>
+      </div>
+      <div class="now-next">
+        <div><b>Morning 📊</b><span>Financial Management</span></div>
+        <div><b>Afternoon 📋</b><span>Research Methods</span></div>
+      </div>
+      <div class="progress-label">Fri progress</div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="prog-fri" style="width:0%"></div></div>
+      <div class="class-strip"><div class="cs-icon">🎓</div><div><div class="cs-text">MBA Power Block</div><div class="cs-note">Financial Management 9–11 AM · Jumu'ah break · Business Research Methods 1:30–3:00 PM · evening free.</div></div></div>
+      <div class="timeline">
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="fri"><div class="task-icon">📖</div><div class="task-time">4:09 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Fajr Prayer + Surah Al-Kahf, then Sleep Again</div><div class="task-note">Pray on time, read what you can, then go back to sleep until 7:00 AM.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="fri"><div class="task-icon">🌟</div><div class="task-time">7:00 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Wake Up Again — Rested Friday</div><div class="task-note">Fajr is already done. Wake rested. Friday is a gift.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="fri"><div class="task-icon">📿</div><div class="task-time">8:45 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Morning Zekr + Salawat</div><div class="task-note">Extra salawat today.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row study"><input type="checkbox" class="task-check" data-day="fri"><div class="task-icon">📊</div><div class="task-time">9:00 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Financial Management Power Block — 2 hrs</div><div class="task-note">Finish Chapter 1 summary and prepare for Saturday class.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="fri"><div class="task-icon">🕌</div><div class="task-time">11:30 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Prepare / Leave for Jumu'ah</div><div class="task-note">Arrive calm. Listen fully.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row study"><input type="checkbox" class="task-check" data-day="fri"><div class="task-icon">📋</div><div class="task-time">1:30 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Business Research Methods Block — 1.5 hrs</div><div class="task-note">After Jumu'ah: read, organize notes, and write questions for the course.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="fri"><div class="task-icon">🍽️</div><div class="task-time">3:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Friday Lunch + Rest</div><div class="task-note">Academic work done. Eat slowly.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="fri"><div class="task-icon">🙏</div><div class="task-time">4:33 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Asr Prayer</div><div class="task-note">Pause.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row social"><input type="checkbox" class="task-check" data-day="fri"><div class="task-icon">🌿</div><div class="task-time">5:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Free Evening</div><div class="task-note">Friends, family, cinema, or complete rest — guilt-free.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="fri"><div class="task-icon">🌙</div><div class="task-time">9:33 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Isha + Devices Off</div><div class="task-note">Early sleep for Saturday class.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="fri"><div class="task-icon">😴</div><div class="task-time">10:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Sleep — Protected 7+ hrs</div><div class="task-note">Sleep 10:00 PM → wake 6:15 AM Saturday. Be sharp for class.</div></div><div class="custom-cb"></div></label>
+      </div>
+    </section>
+    <!-- SAT 🎓 -->
+    <section class="day-panel" id="panel-sat">
+      <div class="today-title">
+        <div><h2>Saturday 🎓</h2><p>27 Jun 2026 · <span class="hijri-inline" data-date="2026-06-27"></span></p></div>
+        <button class="mode-pill gold">🎓 Finance Class + Friends</button>
+      </div>
+      <div class="hero-task" style="background:linear-gradient(135deg,#f5f3ff,#fefce8);border-color:#c4b5fd">
+        <div class="hero-icon">📊</div>
+        <div><span>Class + Social day 🌟</span><h3>Financial Management Class → Friends → Finance Debrief</h3><p>Leave 7:30 AM. Class 8:30–11:30. Friends until 2 PM. Home around 3 PM. Debrief 4–5 PM: highest ROI hour.</p></div>
+        <div class="hero-count">focus</div>
+      </div>
+      <div class="quick-grid">
+        <button onclick="scrollTo('#waterCard')">💧<span>Water</span></button>
+        <button onclick="scrollTo('#spiritCard')">🙏<span>Prayers</span></button>
+        <button onclick="scrollTo('#winsCard')">🏆<span>Wins</span></button>
+        <button onclick="scrollTo('#reflectCard')">📝<span>Reflect</span></button>
+      </div>
+      <div class="now-next">
+        <div><b>Class 📊</b><span>8:30–11:30</span></div>
+        <div><b>Debrief 📝</b><span>4:00–5:00 PM</span></div>
+      </div>
+      <div class="progress-label">Sat progress</div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="prog-sat" style="width:0%"></div></div>
+      <div class="class-strip"><div class="cs-icon">📊</div><div><div class="cs-text">Financial Management — In-person</div><div class="cs-note">Masr el Gededa · 8:30–11:30 AM · leave 7:30 AM.</div></div></div><div class="social-strip"><div class="ss-icon">🤝</div><div><div class="ss-text">Friends after class</div><div class="ss-note">11:30 AM – 2:00 PM · then 1 hr commute home · back around 3 PM.</div></div></div>
+      <div class="timeline">
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="sat"><div class="task-icon">📖</div><div class="task-time">4:10 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Fajr Prayer & Back to Rest</div><div class="task-note">Pray on time, make duaa for clear understanding, then rest again until 6:15 AM.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="sat"><div class="task-icon">⏰</div><div class="task-time">6:15 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Wake Up Again — Financial Management Class Day</div><div class="task-note">Fajr is already done. Earlier start. You prepared for this.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="sat"><div class="task-icon">🎒</div><div class="task-time">6:40 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Get Ready + Check Materials</div><div class="task-note">Notebook, pen, lecture slides, water. Out by 7:30.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="sat"><div class="task-icon">🚗</div><div class="task-time">7:30 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Leave Home — 1 hr Commute</div><div class="task-note">Review Chapter 1 highlights on the way.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row class-row"><input type="checkbox" class="task-check" data-day="sat"><div class="task-icon">📊</div><div class="task-time">8:30 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Financial Management — Class (3 hrs)</div><div class="task-note">Full presence. Take detailed notes. Ask at least one question.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row social"><input type="checkbox" class="task-check" data-day="sat"><div class="task-icon">🤝</div><div class="task-time">11:30 AM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Friends — Masr el Gededa (2.5 hrs)</div><div class="task-note">Enjoy this fully. Social life is part of the plan.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="sat"><div class="task-icon">🙏</div><div class="task-time">12:58 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Dhuhr Prayer</div><div class="task-note">Pray during the outing when possible.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="sat"><div class="task-icon">🚌</div><div class="task-time">2:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Commute Home — 1 hr</div><div class="task-note">No pressure. Just get home.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="sat"><div class="task-icon">☕</div><div class="task-time">3:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Rest + Light Meal</div><div class="task-note">Recover before the debrief.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row study"><input type="checkbox" class="task-check" data-day="sat"><div class="task-icon">📝</div><div class="task-time">4:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Financial Management Class Debrief — 1 hr</div><div class="task-note">Write key concepts, formulas, questions, and a one-page summary.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row study"><input type="checkbox" class="task-check" data-day="sat"><div class="task-icon">📘</div><div class="task-time">5:45 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Optional FMVA Light Review — 1 hr</div><div class="task-note">Only if energy allows. Maintenance mode, not pressure.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="sat"><div class="task-icon">🌅</div><div class="task-time">8:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Maghrib Prayer</div><div class="task-note">Close the week calmly.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row spiritual"><input type="checkbox" class="task-check" data-day="sat"><div class="task-icon">🌙</div><div class="task-time">9:33 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Isha + Gratitude Zekr</div><div class="task-note">Week 10 complete: work, MBA, FMVA, friends, sleep.</div></div><div class="custom-cb"></div></label>
+        <label class="task-row work"><input type="checkbox" class="task-check" data-day="sat"><div class="task-icon">😴</div><div class="task-time">10:00 PM</div><div class="task-dot"></div><div class="task-main"><div class="task-title">Sleep — Week 10 Complete</div><div class="task-note">Rest deeply. You started the semester properly.</div></div><div class="custom-cb"></div></label>
+      </div>
+    </section>
+
+<!-- WATER -->
+<section class="card-section" id="waterCard">
+  <h2>💧 Water Tracker</h2>
+  <div class="water-label" id="waterLabel">Goal: 8 glasses · Tap each drop</div>
+  <div class="water-row" id="waterDrops"></div>
+</section>
+
+<!-- PRAYER -->
+<section class="card-section" id="spiritCard">
+  <h2>🙏 Prayer & Spiritual Tracker · Cairo</h2>
+  <div class="prayer-grid-list" id="prayerList"></div>
+  <div class="spiritual-grid">
+    <div class="spiritual-item"><div class="si-icon">📖</div><label>Quran Pages</label><input type="number" min="0" placeholder="0" id="quranPages" oninput="saveReflect()"></div>
+    <div class="spiritual-item"><div class="si-icon">📿</div><label>Zekr Sets</label><input type="number" min="0" placeholder="0" id="zekrSets" oninput="saveReflect()"></div>
+    <div class="spiritual-item"><div class="si-icon">💚</div><label>Sadaqa ✓</label><input type="text" placeholder="Done ✓" id="sadaqaDone" oninput="saveReflect()"></div>
+    <div class="spiritual-item"><div class="si-icon">🤲</div><label>Good Deed</label><input type="text" placeholder="Today's deed" id="goodDeed" oninput="saveReflect()"></div>
+  </div>
+</section>
+
+<!-- WORK CHECK -->
+<section class="card-section" id="workCard">
+  <h2>💼 Work Hours Check</h2>
+  <p style="font-size:13px;color:#4b5563;line-height:1.55;margin-bottom:5px">Did you leave work at 5 PM? On Wednesday, class is at 6 — this is non-negotiable. On other days, your MBA/FMVA evening block depends on this decision.</p>
+  <div class="work-check-btns">
+    <button class="wc-btn wc-yes" id="wcYes" onclick="setWorkCheck('yes')">✅ Left at 5 PM</button>
+    <button class="wc-btn wc-no" id="wcNo" onclick="setWorkCheck('no')">⚠️ Stayed late</button>
+  </div>
+</section>
+
+<!-- COMMUTE -->
+<section class="card-section" id="commuteCard">
+  <h2>🚗 Commute — What did you use the time for?</h2>
+  <div class="commute-grid">
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">📘</span>Study Audio</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">📋</span>Class Review</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">🎧</span>Podcast</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">📞</span>Called someone</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">🙏</span>Dhikr</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">💭</span>Planning</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">🤔</span>Deep thinking</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">📵</span>Resting</button>
+    <button class="commute-btn" onclick="togCommute(this)"><span class="commute-icon">🎵</span>Music</button>
+  </div>
+</section>
+
+<!-- MIDDAY -->
+<section class="midday-card" id="middayCard">
+  <h2>⏰ Mid-Day Check-In</h2>
+  <div class="midday-quote" id="middayQuote">With every hardship comes ease. — Quran 94:5. New semester, Hadeer. You are not starting from zero.</div>
+  <textarea class="textarea-field" placeholder="How are you feeling mid-day? What needs your attention?" id="middayText" oninput="saveReflect()"></textarea>
+</section>
+
+<!-- QUICK WINS -->
+<section class="wins-card" id="winsCard">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+    <h2 style="margin:0">🏆 Quick Win Generator</h2>
+    <span id="winCount" style="font-size:12px;font-weight:900;color:#92400e;background:rgba(255,255,255,.6);border-radius:999px;padding:4px 10px">0 wins</span>
+  </div>
+  <p style="font-size:13px;color:#78350f;margin-bottom:11px">Pick a category → get a win → log it. 🎯</p>
+  <div class="win-cat-row">
+    <button class="win-cat-btn active" onclick="selCat(this,'all')">✨ All</button>
+    <button class="win-cat-btn" onclick="selCat(this,'study')">📊 MBA Study</button>
+    <button class="win-cat-btn" onclick="selCat(this,'class')">🎓 Class</button>
+    <button class="win-cat-btn" onclick="selCat(this,'work')">💼 Work</button>
+    <button class="win-cat-btn" onclick="selCat(this,'spiritual')">🌙 Spirit</button>
+    <button class="win-cat-btn" onclick="selCat(this,'social')">🤝 Social</button>
+    <button class="win-cat-btn" onclick="selCat(this,'health')">💧 Health</button>
+  </div>
+  <div class="win-suggest-box" id="winBox">
+    <div class="wsg-icon" id="wsgIcon">🎯</div>
+    <div><div class="wsg-text" id="wsgText">Tap Generate to get your first win suggestion!</div><div class="wsg-cat" id="wsgCat"></div></div>
+  </div>
+  <div class="win-action-row">
+    <button class="win-gen-btn" onclick="genWin()">🎲 Generate</button>
+    <button class="win-log-btn" id="logBtn" onclick="logSug()" disabled>✅ Log this Win</button>
+  </div>
+  <div class="win-type-row">
+    <input type="text" id="winInput" placeholder="Or type your own win…" onkeydown="if(event.key==='Enter')addWin()">
+    <button onclick="addWin()">+ Add</button>
+  </div>
+  <div style="font-size:11px;color:#92400e;font-weight:900;text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px" id="winListLabel">This Week's Wins (0)</div>
+  <div class="win-list" id="winList"></div>
+  <div id="confettiZone" style="position:relative;height:0;overflow:visible;pointer-events:none"></div>
+</section>
+
+<!-- REFLECTION -->
+<section class="reflect-card" id="reflectCard">
+  <h2>📝 Day Reflection</h2>
+  <div class="day-score-grid">
+    <div class="score-item"><div class="si-num" id="fmvaScore">0h</div><div class="si-label">Study hrs</div></div>
+    <div class="score-item"><div class="si-num" id="classScore">0/2</div><div class="si-label">Classes</div></div>
+    <div class="score-item"><div class="si-num" id="prayerScore">0</div><div class="si-label">Prayers</div></div>
+    <div class="score-item"><div class="si-num" id="doneScore">0</div><div class="si-label">Tasks Done</div></div>
+  </div>
+  <textarea class="textarea-field" placeholder="What did you complete today? What are you proud of?" id="reflectText" oninput="saveReflect()"></textarea>
+  <textarea class="textarea-field" style="margin-top:7px" placeholder="What carries over to tomorrow?" id="carryText" oninput="saveReflect()"></textarea>
+  <button class="summary-btn" onclick="showSummary()">📋 View Today's Summary</button>
+</section>
+
+
+
+<!-- FUTURE SELF -->
+<section class="future-card" id="futureSelfCard">
+  <h2>🔮 Message from Future Hadeer</h2>
+  <p class="future-sub">Encouragement, small secrets, and direct advice from the version of you who already crossed this stage.</p>
+  <div class="future-out" id="futureSelfOut"></div>
+  <div class="future-btns">
+    <button class="future-btn future-primary" onclick="genFutureSelf()">🔮 Get future-self message</button>
+    <button class="future-btn future-secondary" onclick="copyFun('futureSelfOut')">Copy</button>
+  </div>
+</section>
+
+
+<!-- FUTURE SELF -->
+<section class="future-card" id="futureSelfCard">
+  <h2>🔮 Future Self Message</h2>
+  <p>Messages from future Hadeer — encouragement, small secrets, and advice from the woman you are becoming.</p>
+  <div class="future-out" id="futureSelfOut"></div>
+  <div class="future-actions">
+    <button class="future-btn future-main" onclick="genFutureSelf('encourage')">💌 Encourage me</button>
+    <button class="future-btn future-secret" onclick="genFutureSelf('secret')">🗝️ Small secret</button>
+  </div>
+  <div class="future-actions" style="grid-template-columns:1fr;margin-top:7px">
+    <button class="future-btn future-copy" onclick="copyFun('futureSelfOut')">Copy message</button>
+  </div>
+</section>
+
+<!-- LUCK -->
+<section class="fun-card luck" id="luckCard">
+  <h2 class="fun-title-luck">🍀 Check Your Luck</h2>
+  <p style="font-size:13px;color:#065f46;margin-bottom:7px">A gentle message for this moment, Hadeer.</p>
+  <div class="fun-out" id="luckOut"></div>
+  <div class="fun-btns">
+    <button class="fun-btn luck-btn" onclick="genLuck()">🍀 Check my luck</button>
+    <button class="fun-btn copy-btn" onclick="copyFun('luckOut')">Copy</button>
+  </div>
+</section>
+
+<!-- CRAZY -->
+<section class="fun-card crazy" id="crazyCard">
+  <h2 class="fun-title-crazy">🎲 Do Something Crazy</h2>
+  <p style="font-size:13px;color:#5b21b6;margin-bottom:7px">A spontaneous idea to shake up the week.</p>
+  <div class="fun-out" id="crazyOut"></div>
+  <div class="fun-btns">
+    <button class="fun-btn crazy-btn" onclick="genCrazy()">🎲 Generate idea</button>
+    <button class="fun-btn copy-btn" onclick="copyFun('crazyOut')">Copy</button>
+  </div>
+</section>
+
+</div><!-- .app -->
+<nav class="bottom-nav">
+  <button onclick="scrollTop()">🏠<span>Home</span></button>
+  <button onclick="scrollTo('.main-card')">☀️<span>Today</span></button>
+  <button onclick="scrollTo('#spiritCard')">🌙<span>Prayer</span></button>
+  <button onclick="scrollTo('#winsCard')">🏆<span>Wins</span></button>
+  <button onclick="scrollTo('#reflectCard')">📝<span>Reflect</span></button>
+</nav>
+<script>
+/* ── CONSTANTS ── */
+const DAY_KEYS=['sun','mon','tue','wed','thu','fri','sat'];
+const DAY_META={
+  sun:{label:'Sunday',    date:'21 Jun',iso:'2026-06-21',hijri:'6 Muḥarram 1448 AH'},
+  mon:{label:'Monday',    date:'22 Jun',iso:'2026-06-22',hijri:'7 Muḥarram 1448 AH'},
+  tue:{label:'Tuesday',   date:'23 Jun',iso:'2026-06-23',hijri:'8 Muḥarram 1448 AH'},
+  wed:{label:'Wednesday', date:'24 Jun',iso:'2026-06-24',hijri:'9 Muḥarram 1448 AH'},
+  thu:{label:'Thursday',  date:'25 Jun',iso:'2026-06-25',hijri:'10 Muḥarram 1448 AH'},
+  fri:{label:'Friday',    date:'26 Jun',iso:'2026-06-26',hijri:'11 Muḥarram 1448 AH'},
+  sat:{label:'Saturday',  date:'27 Jun',iso:'2026-06-27',hijri:'12 Muḥarram 1448 AH'},
+};
+const PRAYERS_BY_DAY={
+  sun:[{name:'Fajr',time:'4:08 AM'},{name:'Dhuhr',time:'12:57 PM'},{name:'Asr',time:'4:32 PM'},{name:'Maghrib',time:'7:59 PM'},{name:'Isha',time:'9:33 PM'}],
+  mon:[{name:'Fajr',time:'4:08 AM'},{name:'Dhuhr',time:'12:57 PM'},{name:'Asr',time:'4:32 PM'},{name:'Maghrib',time:'7:59 PM'},{name:'Isha',time:'9:33 PM'}],
+  tue:[{name:'Fajr',time:'4:08 AM'},{name:'Dhuhr',time:'12:57 PM'},{name:'Asr',time:'4:33 PM'},{name:'Maghrib',time:'7:59 PM'},{name:'Isha',time:'9:33 PM'}],
+  wed:[{name:'Fajr',time:'4:08 AM'},{name:'Dhuhr',time:'12:57 PM'},{name:'Asr',time:'4:33 PM'},{name:'Maghrib',time:'8:00 PM'},{name:'Isha',time:'9:33 PM'}],
+  thu:[{name:'Fajr',time:'4:09 AM'},{name:'Dhuhr',time:'12:57 PM'},{name:'Asr',time:'4:33 PM'},{name:'Maghrib',time:'8:00 PM'},{name:'Isha',time:'9:33 PM'}],
+  fri:[{name:'Fajr',time:'4:09 AM'},{name:'Dhuhr',time:'12:58 PM'},{name:'Asr',time:'4:33 PM'},{name:'Maghrib',time:'8:00 PM'},{name:'Isha',time:'9:33 PM'}],
+  sat:[{name:'Fajr',time:'4:10 AM'},{name:'Dhuhr',time:'12:58 PM'},{name:'Asr',time:'4:34 PM'},{name:'Maghrib',time:'8:00 PM'},{name:'Isha',time:'9:33 PM'}]
+};
+const PRAYERS=PRAYERS_BY_DAY.sun;
+const MIDDAY={
+  sun:'Semester Launch Week begins: work first, Financial Management second, Business Research Methods third, FMVA maintenance fourth. بِسْمِ اللهِ.',
+  mon:'Breakfast with a friend and still showing up for work is balance, not distraction.',
+  tue:'Financial Management power night. This is the course that strengthens your credit, FRM, and CRO path.',
+  wed:'Class night. Business Research Methods is online 6–9 PM. Stay present and summarize quickly after.',
+  thu:'Second finance push. Practice formulas until they feel familiar, not forced.',
+  fri:'MBA Power Block: Financial Management in the morning, Research Methods in the afternoon, evening free.',
+  sat:'Financial Management class, friends, then a one-hour debrief. This is how knowledge compounds.',
+};
+
+const FUTURE_SELF_ENCOURAGEMENT=[
+  'Future Hadeer here: I remember Week 10. You thought it was just another planner, but it was actually the week you chose Financial Management over noise and built serious momentum. Keep going. 📊',
+  'I know you are tired, but I also know you. You have rebuilt yourself more than once. This week is not heavy because you are weak; it is heavy because you are carrying bigger things now. 👑',
+  'Small reminder from your future CRO self: the formulas you study tonight will show up later in rooms where people expect you to lead. Learn them kindly, not anxiously. 🏛️',
+  'You do not need to win the whole semester this week. You only need to start like the woman who respects her own future. That is enough. 🌱',
+  'The Hadeer who survived chaos, career shifts, hard meetings, and her own demons is not going to be defeated by Chapter 1 and a commute. Breathe. Open the notes. 💪',
+  'Future me is proud that you kept social life in the plan. You are not a machine. Breakfast with a friend and Saturday after class are part of becoming whole, not part of falling behind. 🥐',
+  'You are building three things at once: credibility at work, depth in finance, and peace inside yourself. Some days only one will move forward. That still counts. ✨',
+  'When you feel behind, remember this: you are working full-time, studying an MBA, keeping FMVA alive, and still trying to pray, sleep, and see people you love. Be fair to yourself. 🤍',
+  'Future Hadeer says: the goal is not to look impressive every day. The goal is to keep promises to yourself quietly until your life starts looking different. 🔒',
+  'I know you sometimes think you have to prove you deserve the room. You do not. You are already in the room. Now prepare so your voice lands with weight. 🎯',
+  'Your scars did not make you less professional. They made you harder to fool, harder to break, and softer with people who deserve it. Use that wisdom this week. 🌙',
+  'This week is not about perfection. It is about returning: returning to sleep, returning to prayer, returning to study, returning to the future you chose. 🔁',
+  'Financial Management will become one of your anchors. Do not treat it like a course to pass. Treat it like a language your future leadership will speak. 📚',
+  'You once wanted organized culture, depth, and a bigger professional life. Week 10 is one brick in that building. It may look small today. It is not. 🧱',
+  'Future Hadeer is smiling because you finally learned that discipline without mercy becomes punishment. This plan has both discipline and mercy. Keep both. 🌿'
+];
+const FUTURE_SELF_SECRETS=[
+  'Small secret: the class you think is “just MBA” will later help you explain risk and return to people who only understand pressure. Take notes like you will teach it one day. 🗝️',
+  'Small secret: not every urgent work issue deserves your evening. Some things can wait. Your future cannot always wait. Protect 7:45 PM like a meeting with your next life. ⏳',
+  'Small secret: when someone tries to make you doubt your place, your best answer is not over-explaining. It is clean work, calm boundaries, and documented excellence. 📌',
+  'Small secret: you are allowed to be ambitious and still soft. You do not have to choose between being respected and being human. 🤍',
+  'Small secret: the breakfast, the commute, the class, the debrief — these ordinary details are the life you once hoped would feel stable. Notice them. ☕',
+  'Small secret: Week 9 off was not laziness. It was your system refusing to collapse. Thank it, then move. 🔄',
+  'Small secret: your future self does not remember the imperfect days with shame. She remembers the days you came back. 🌱',
+  'Small secret: you already have the credit brain. Financial Management is here to sharpen the strategic finance side, not to prove you are smart. You already are. 📊',
+  'Small secret: the strongest version of you sleeps. She does not negotiate with exhaustion as if exhaustion were discipline. 😴',
+  'Small secret: you do not need everyone to understand your path. Some people will only see the output, not the nights you protected it. That is okay. 🌙',
+  'Small secret: ask the “simple” question in class. Half the room probably needs it, and the future leader in you needs the courage. ❓',
+  'Small secret: the one-page Saturday debrief is not just studying. It is how you become the person who never panics before exams. 📝',
+  'Small secret: the future version of you is not colder. She is calmer. She chooses when to respond, when to explain, and when to simply continue. 🧭',
+  'Small secret: your work in mortgage, factoring, scoring, and policy is already teaching you corporate finance in real life. The MBA is giving names to things you have lived. 🔗',
+  'Small secret: you do not become CRO in one dramatic jump. You become her through boring repeated blocks: read, summarize, sleep, pray, show up. 🏛️'
+];
+
+const LUCK_QUOTES=[
+  'Your luck today: you showed up when it would have been easy not to. 🌿',
+  'Lucky sign: a new semester is starting. Most people never get here. 📚',
+  'Your fortune: the Finance class you almost didn\'t sign up for will change your thinking. 📊',
+  'Lucky reminder: Allah planned this exact week for you. Trust the plan. 🤲',
+  'Today\'s luck: the difficulty you feel is not failure — it is growth. 🌱',
+  'Lucky fact: Muharram is a sacred month. Your semester starts in barakah. 🌙',
+  'Your luck: consistency. The one thing that always compounds. ✨',
+  'Lucky message: someone in your life is proud of you right now. 💛',
+  'Today\'s fortune: the hard thing you kept postponing is easier than you think. 💪',
+  'Lucky sign: you planned tomorrow the night before. That is your luck working. 🎓',
+  'Your luck this week: two new classes, FMVA, full-time work — and you are still standing. 🏆',
+  'Lucky thought: your morning Fajr before commute is worth more than you realise. 📖',
+  'This week\'s fortune: Business Research Methods will give you a skill you use for years. 📋',
+  'Lucky reminder: rest is part of the plan, not a break from it. 🛌',
+  'Your luck: you come back. Every week. Even after a week off. That is everything. 🔄',
+  'Lucky message: the duaa you made without expecting an answer — it was heard. 🤲',
+  'Today\'s luck: one completed task leads to another. You have already started. 🏁',
+  'Your fortune: every note taken in class today saves you hours of confusion later. 📝',
+  'Lucky thought: in a year you will look back at Week 10 and smile. 📅',
+  'Today\'s luck is you. Exactly as you are. Doing exactly what you are doing. 💎',
+  'Your luck: the commute you use productively is time others let slip. 🚌',
+  'Lucky sign: 7 hours of sleep tonight is the luckiest decision you can make. 😴',
+  'Lucky thought: the friend you had breakfast with on Monday needed it more than you know. 🥐',
+  'Your luck: every small win is evidence of what you are capable of. 🌟',
+  'Lucky reminder: Allah sees what no one else sees — including this exact moment. 🌙',
+  'Lucky sign: the task you finish before 8 AM will make the whole day feel lighter. 🌤️',
+  'Your fortune: one finance formula will suddenly click this week. 📐',
+  'Lucky reminder: you do not need a perfect week; you need a returned-to week. 🔁',
+  'Today\'s luck: Cairo traffic gives you thinking time if you choose it. 🚗',
+  'Lucky sign: the right person will say the right sentence at the right time. 💬',
+  'Your luck: you know how to restart without drama. That is rare. 🧭',
+  'Lucky thought: the notes you write messy today become confidence next month. 📝',
+  'Today\'s fortune: a small boundary at work will protect a big goal at night. 🛡️',
+  'Lucky message: Allah does not waste the effort you hide from everyone. 🌙',
+  'Your luck this week: you are studying things that directly serve the woman you are becoming. 👑',
+  'Lucky sign: the class that feels difficult first may become your strongest subject. 📊',
+  'Today\'s luck: a 20-minute session still counts. Tiny progress is not fake progress. ⏱️',
+  'Lucky reminder: you are not behind; you are building on a different timeline. 🧱',
+  'Your fortune: Saturday debrief will save you from midterm panic. 🎓',
+  'Lucky sign: your future CRO self is taking notes through you today. 🏛️',
+  'Today\'s luck: a clear desk, a charged laptop, and one honest hour. 💻',
+  'Lucky reminder: sleep is not laziness; sleep is strategy. 😴',
+  'Your luck: you can be ambitious and still have breakfast with a friend. 🥐',
+  'Lucky thought: one question asked in class can unlock a whole chapter. ❓',
+  'Today\'s fortune: the thing you are avoiding is smaller than your fear of it. 🔓',
+];
+const CRAZY_IDEAS=[
+  'After Finance class, ask the professor one question you were afraid to ask. ✨',
+  'Take a different route home from work today and see what you notice. ✨',
+  'Text someone you haven\'t spoken to in months — just to say you were thinking of them. ✨',
+  'Write one paragraph of your thoughts on the commute without editing. ✨',
+  'Order something completely new at the café after class on Saturday. ✨',
+  'Write a letter to yourself from Week 20 — what will she say about Week 10? ✨',
+  'Do your FMVA session in a different room tonight. Change the environment. ✨',
+  'On Wednesday before class, make yourself a proper cup of tea and sit with it. ✨',
+  'During class, volunteer to answer one question even when you\'re not sure. ✨',
+  'Tell your friend at Monday breakfast one thing you genuinely appreciate about them. ✨',
+  'Leave work at exactly 4:59 PM. Not 5. Not 5:01. 4:59. Practice it. ✨',
+  'Listen to a completely different genre of music on tomorrow\'s commute. ✨',
+  'Write down 5 things the Finance class could help you do in 3 years. ✨',
+  'On Saturday, visit one place near Masr el Gededa you\'ve never been. ✨',
+  'Make a study playlist. Name it something ridiculous. Use it this week. ✨',
+  'On the commute home tonight, don\'t look at your phone once. Just watch Cairo. ✨',
+  'At dinner tonight, eat without screens. Just food and your own thoughts. ✨',
+  'Start your FMVA session 10 minutes earlier than planned. See what happens. ✨',
+  'Write the title of your Business Research Methods final project right now, even if wrong. ✨',
+  'Buy yourself something small and nice after surviving Wednesday\'s class. You will deserve it. ✨',
+  'On Thursday evening, look back at the week and write one word that describes it. ✨',
+  'Compliment your Finance professor before leaving class Saturday. Genuinely. ✨',
+  'Call your mother or a family member on the commute home tonight. ✨',
+  'Write a one-sentence mission statement for this semester. Keep it somewhere visible. ✨',
+  'Go to bed 15 minutes earlier than planned. A gift to tomorrow-Hadeer. ✨',
+  'Record a 60-second voice note explaining Time Value of Money like you are teaching a junior analyst. 🎙️',
+  'Write your finance formula sheet on paper, then give every formula a nickname. 📐',
+  'Ask ChatGPT to quiz you like a strict finance professor for 5 minutes. 🎓',
+  'Make a tiny ‘CEO meeting’ with yourself: 10 minutes, one agenda, one decision. 👔',
+  'Take one selfie after class and caption it: future CRO loading. 👑',
+  'Use a random page number from the finance slides and make it your mini-challenge. 🎲',
+  'During commute, silently rate your energy from 1–10 and negotiate with yourself kindly. 🚌',
+  'Create a ridiculous alarm name: ‘Hadeer, the balance sheet is watching.’ ⏰',
+  'Write one paragraph titled: Why Week 9 Off Was Necessary. 🧠',
+  'Make your Friday MBA block feel like a café study date, even if you are at home. ☕',
+  'Choose one finance concept and connect it to factoring or mortgage at work. 🔗',
+  'Send yourself an email from ‘Future Hadeer’ with one line of advice. 📧',
+  'Before opening Instagram, do one finance question. Then decide if you still want Instagram. 📵',
+  'Make a three-song victory playlist for finishing Saturday class debrief. 🎧',
+  'Write your week’s villain on paper — traffic, fatigue, distraction — then write how you beat it. 🦹‍♀️',
+  'Pretend you are presenting your Week 10 plan to a Board. What would they approve? 🏛️',
+  'Draw a tiny trophy next to every completed finance task. No art skills allowed. 🏆',
+  'Ask one friend a serious question instead of only catching up. 💬',
+  'Do a 5-minute room reset before studying and call it ‘closing the noise.’ 🧹',
+  'Write a one-line resignation letter from procrastination. Dramatic is allowed. ✍️',
+  'Explain one Business Research Methods idea using a work example from Halan. 🧩',
+  'Pick a random word from your finance notes and make it the theme of the day. 🔮',
+  'Before sleep, say out loud one thing you did well. Yes, out loud. 🌙',
+  'Make Saturday’s one-page summary beautiful enough that you want to keep it. 📝',
+  'Take the long way to water, not to your phone. Micro-walk. 🚶‍♀️',
+  'Write a fake headline for your future: “Hadeer Moussa explains risk like a queen.” Then study for 20 minutes. 📰',
+  'Create a tiny “credit committee” for your evening: Chair = Future Hadeer, Agenda = one formula, Decision = study approved. 🏛️',
+  'Ask one finance concept: “How would this affect a factoring decision?” and answer in 3 bullets. 🔍',
+  'Send yourself a WhatsApp voice note saying exactly what you need to hear, then save it. 🎙️',
+  'Invent a secret codename for this semester. Use it when you need courage. 🕵️‍♀️',
+  'Write one wildly dramatic sentence about Cairo traffic, then turn it into a productivity rule. 🚗',
+  'Make your Saturday debrief look like a board memo: issue, analysis, decision, next action. 📋',
+  'Choose one task and do it like you are already the calm senior woman everyone trusts. 👑',
+  'Put your phone in another room and tell it: “You are not on the committee.” 📵',
+  'Before sleep, write one secret sentence that only future Hadeer will understand. 🗝️',
+];
+const WIN_BANK={
+  study:[
+    {icon:'📘',text:'Completed Financial Management morning block — 45 min 🌿'},
+    {icon:'📖',text:'Finished one FMVA lecture video 🌿'},
+    {icon:'✍️',text:'Wrote 200+ words on an FMVA assignment 🌿'},
+    {icon:'🗒️',text:'Reviewed and organised FMVA notes 🌿'},
+    {icon:'⏱️',text:'Completed the full evening FMVA session 🌿'},
+    {icon:'📊',text:'Read one FMVA article or case study 🌿'},
+    {icon:'🔁',text:'Revised a difficult FMVA concept 🌿'},
+    {icon:'💡',text:'Had an aha moment on an FMVA concept 🌿'},
+    {icon:'🎯',text:'Set clear FMVA goals for tomorrow 🌿'},
+    {icon:'🧠',text:'Applied FMVA theory to a real work situation 🌿'},
+    {icon:'✅',text:'Ticked every item on the FMVA study list 🌿'},
+  ],
+  class:[
+    {icon:'🎓',text:'Attended Finance class and took full notes 🌿'},
+    {icon:'💻',text:'Logged into Business Research Methods on time 🌿'},
+    {icon:'❓',text:'Asked a question in class today 🌿'},
+    {icon:'📋',text:'Wrote 3 key takeaways from tonight\'s class 🌿'},
+    {icon:'🎒',text:'Packed class materials the night before 🌿'},
+    {icon:'📝',text:'Reviewed class notes within 24 hours 🌿'},
+    {icon:'💡',text:'Connected a class concept to real life 🌿'},
+    {icon:'📊',text:'Started the Finance assignment early 🌿'},
+    {icon:'🔗',text:'Found a link between Finance class and FMVA 🌿'},
+    {icon:'🏃',text:'Left for class on time without rushing 🌿'},
+  ],
+  work:[
+    {icon:'💼',text:'Left work exactly at 5 PM — boundary kept 🌿'},
+    {icon:'📧',text:'Cleared inbox to zero before leaving 🌿'},
+    {icon:'✅',text:'Finished every planned task for the day 🌿'},
+    {icon:'🎯',text:'Set a clear priority list at the start of the day 🌿'},
+    {icon:'🔇',text:'Had a focused deep-work hour with no distractions 🌿'},
+    {icon:'🧘',text:'Stayed calm and composed under pressure 🌿'},
+    {icon:'📂',text:'Organised work files before leaving 🌿'},
+    {icon:'⭐',text:'Received positive feedback from a colleague 🌿'},
+  ],
+  spiritual:[
+    {icon:'🙏',text:'Prayed all 5 prayers on time today 🌿'},
+    {icon:'📖',text:'Read Quran — even just 5 verses 🌿'},
+    {icon:'📿',text:'Completed morning Zekr after Fajr 🌿'},
+    {icon:'🤲',text:'Made a heartfelt, specific duaa 🌿'},
+    {icon:'💚',text:'Gave sadaqa — even something small 🌿'},
+    {icon:'🌅',text:'Prayed Fajr on time without snoozing 🌿'},
+    {icon:'🌙',text:'Read Surah Al-Kahf on Friday 🌿'},
+    {icon:'❤️',text:'Did a good deed with no expectation 🌿'},
+    {icon:'🕌',text:'Attended Jumu\'ah prayer fully present 🌿'},
+    {icon:'💛',text:'Thanked Allah for 3 specific blessings today 🌿'},
+    {icon:'🌸',text:'Sent salawat on the Prophet ﷺ 10+ times 🌿'},
+  ],
+  social:[
+    {icon:'🥐',text:'Had real conversation at Monday breakfast 🌿'},
+    {icon:'🤝',text:'Spent quality time with friends after Finance class 🌿'},
+    {icon:'📞',text:'Called a friend or family member to check in 🌿'},
+    {icon:'😄',text:'Had a genuine, unforced laugh with someone 🌿'},
+    {icon:'💌',text:'Sent a kind, thoughtful message to someone 🌿'},
+    {icon:'🌷',text:'Complimented someone sincerely 🌿'},
+    {icon:'🌟',text:'Showed up for someone who needed you — even when tired 🌿'},
+  ],
+  health:[
+    {icon:'💧',text:'Drank 8 full glasses of water today 🌿'},
+    {icon:'😴',text:'Got 7 hours of sleep last night 🌿'},
+    {icon:'🥗',text:'Ate a proper, balanced meal today 🌿'},
+    {icon:'🧘',text:'Took 5 slow deep breaths when stressed 🌿'},
+    {icon:'🚶',text:'Took a 10-minute walk 🌿'},
+    {icon:'🛌',text:'Protected the 10 PM bedtime 🌿'},
+    {icon:'☀️',text:'Got sunlight within the first hour of waking 🌿'},
+    {icon:'😌',text:'Took a genuine mental break — fully offline 🌿'},
+  ],
+};
+const TASK_QUOTES=[
+  {q:'Allah does not waste the reward of those who do good.',a:'Quran 9:120',cat:'spiritual',icon:'🌙'},
+  {q:'With every hardship comes ease.',a:'Quran 94:5',cat:'spiritual',icon:'🌙'},
+  {q:'Verily, Allah is with the patient.',a:'Quran 2:153',cat:'spiritual',icon:'🙏'},
+  {q:'Whoever fears Allah, He will make a way out for him.',a:'Quran 65:2',cat:'spiritual',icon:'🤲'},
+  {q:'The best of people are those who benefit others.',a:'Prophet ﷺ',cat:'spiritual',icon:'💚'},
+  {q:'Actions are judged by intentions.',a:'Prophet ﷺ',cat:'spiritual',icon:'🌙'},
+  {q:'A new semester started and you showed up. That is the whole thing.',a:'',cat:'class',icon:'🎓'},
+  {q:'Every lecture attended is proof you are serious about your life.',a:'',cat:'class',icon:'📘'},
+  {q:'Finance class is an investment in the version of you that exists in 5 years.',a:'',cat:'class',icon:'📊'},
+  {q:'You are not just a student — you are a working professional studying voluntarily. Respect that.',a:'',cat:'class',icon:'✨'},
+  {q:'Business Research Methods will give you a skill that compounds forever.',a:'',cat:'class',icon:'📋'},
+  {q:'You do not need to feel ready. You just need to begin.',a:'',cat:'self',icon:'🌿'},
+  {q:'Discipline today creates ease tomorrow.',a:'',cat:'self',icon:'💪'},
+  {q:'The best version of you is built in small private moments.',a:'',cat:'self',icon:'✨'},
+  {q:'Your quiet discipline is building something extraordinary.',a:'',cat:'self',icon:'🔥'},
+  {q:'Future Hadeer is watching you right now with so much pride.',a:'',cat:'self',icon:'👑'},
+  {q:'Every small win is evidence that you are capable.',a:'',cat:'self',icon:'🏆'},
+  {q:'This is not the ceiling. This is the floor you are building from.',a:'',cat:'self',icon:'🏗️'},
+  {q:'You did not feel like it. You did it anyway. That is character.',a:'',cat:'self',icon:'💎'},
+  {q:'Leaving on time is not weakness. It is wisdom.',a:'',cat:'work',icon:'💼'},
+  {q:'You gave your professional best today. That is all that is ever asked.',a:'',cat:'work',icon:'⭐'},
+  {q:'A task completed is a promise kept to yourself.',a:'',cat:'work',icon:'✅'},
+  {q:'Every page you read is building something no one can take away.',a:'',cat:'study',icon:'📘'},
+  {q:'One session done. Your future self already feels it.',a:'',cat:'study',icon:'📚'},
+  {q:'Taking care of your body is an act of gratitude.',a:'',cat:'health',icon:'💧'},
+  {q:'Connecting with people you love is never wasted time.',a:'',cat:'social',icon:'🤝'},
+  {q:'Bismillah — you began. Alhamdulillah — you finished. That is the pattern.',a:'',cat:'spiritual',icon:'🌙'},
+  {q:'One more task. One more day you chose yourself, Hadeer.',a:'',cat:'self',icon:'🌟'},
+  {q:'Allah sees what no one else sees. Including this exact moment of effort.',a:'',cat:'spiritual',icon:'🤲'},
+  {q:'The commute you used wisely is time others let slip. Well done.',a:'',cat:'work',icon:'🚌'},
+];
+const BANNER_QUOTES=[
+  'A new semester is a new door. You decided to walk through it, Hadeer.',
+  'Financial Management, Research Methods, FMVA maintenance, work, friends — you are not overwhelmed. You are building.',
+  'With every hardship comes ease. — Quran 94:5',
+  'Allah does not waste the reward of those who do good. — Quran 9:120',
+  'You returned after Week 9 with full commitment. That took courage, Hadeer.',
+  'Every class attended is an investment no one can take from you. بِسْمِ اللهِ.',
+  'One day at a time. One task at a time. One prayer at a time. You can carry this.',
+];
+
+/* ── STATE ── */
+let appStarted=false;
+let state={activeDay:'sun',checks:{},missed:{},water:0,prayers:{},quranPages:0,zekrSets:0,workCheck:null,middayText:'',reflectText:'',carryText:'',wins:[],sadaqaDone:'',goodDeed:''};
+
+function initApp(){
+  if(appStarted)return; appStarted=true;
+  loadState();
+  setupTabs();
+  setupChecks();
+  setupWater();
+  setupPrayers();
+  setupClock();
+  setupHijri();
+  renderWins();
+  updateWinCount();
+  updateStats();
+  const d=getCurrentDay(); switchDay(d);
+  document.getElementById('bannerQuote').textContent=BANNER_QUOTES[Math.floor(Math.random()*BANNER_QUOTES.length)];
+}
+
+function getCurrentDay(){
+  const cairo=new Date(new Date().toLocaleString('en-US',{timeZone:'Africa/Cairo'}));
+  const start=new Date('2026-06-21T00:00:00');
+  const diff=Math.floor((cairo-start)/86400000);
+  return(diff>=0&&diff<7)?DAY_KEYS[diff]:'sun';
+}
+
+function setupClock(){
+  const tick=()=>{
+    const now=new Date();
+    const c=document.getElementById('clockNow');
+    if(c)c.textContent=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Africa/Cairo'});
+    const d=new Date(now.toLocaleString('en-US',{timeZone:'Africa/Cairo'}));
+    const mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const gd=document.getElementById('gregDate');if(gd)gd.textContent=d.getDate()+' '+mn[d.getMonth()]+' '+d.getFullYear();
+    const gdy=document.getElementById('gregDay');if(gdy)gdy.textContent=dn[d.getDay()];
+  };
+  tick();setInterval(tick,1000);
+}
+
+function setupHijri(){
+  document.querySelectorAll('.hijri-inline[data-date]').forEach(el=>{
+    try{
+      el.textContent=new Intl.DateTimeFormat('en-EG-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(new Date(el.dataset.date+'T12:00:00'));
+    }catch(e){
+      const m=Object.values(DAY_META).find(d=>d.iso===el.dataset.date);
+      el.textContent=m?m.hijri:'';
+    }
+  });
+  const hd=document.getElementById('hijriDate');
+  if(hd){try{hd.textContent=new Intl.DateTimeFormat('en-EG-u-ca-islamic',{day:'numeric',month:'long'}).format(new Date('2026-06-21T12:00:00'));}catch(e){hd.textContent='6 Muḥarram';}}
+}
+
+function setupTabs(){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>switchDay(b.dataset.day)));
+}
+function switchDay(day){
+  state.activeDay=day;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.day-panel').forEach(p=>p.classList.remove('active'));
+  const tb=document.querySelector(`.tab-btn[data-day="${day}"]`);
+  const pn=document.getElementById(`panel-${day}`);
+  if(tb)tb.classList.add('active');
+  if(pn)pn.classList.add('active');
+  const mq=document.getElementById('middayQuote');
+  if(mq)mq.textContent=MIDDAY[day]||MIDDAY.sun;
+  updateProgress(day);
+  updateDayScores(day);
+}
+
+function setupChecks(){
+  document.querySelectorAll('.task-check').forEach((cb,i)=>{
+    const day=cb.dataset.day;
+    const title=(cb.closest('.task-row')?.querySelector('.task-title')?.textContent||`Task ${i}`).trim();
+    cb.dataset.title=title;
+    const key=`${day}:${title}`;
+    cb.checked=!!state.checks[key];
+    const row=cb.closest('.task-row');
+    // Restore missed state
+    if(state.missed[key])row?.classList.add('missed-state');
+    // Add miss button
+    const missBtn=document.createElement('button');
+    missBtn.className='miss-btn';
+    missBtn.type='button';
+    missBtn.title='Mark as missed';
+    missBtn.textContent=state.missed[key]?'↩':'✕';
+    const tip=document.createElement('span');
+    tip.className='miss-tooltip';
+    tip.textContent=state.missed[key]?'Undo missed':'Mark as missed';
+    missBtn.appendChild(tip);
+    missBtn.addEventListener('click',(e)=>{
+      e.preventDefault();e.stopPropagation();
+      if(cb.checked){cb.checked=false;state.checks[key]=false;}
+      state.missed[key]=!state.missed[key];
+      row?.classList.toggle('missed-state',state.missed[key]);
+      missBtn.textContent=state.missed[key]?'↩':'✕';
+      tip.textContent=state.missed[key]?'Undo missed':'Mark as missed';
+      missBtn.appendChild(tip);
+      saveState();updateProgress(day);updateStats();updateDayScores(day);
+    });
+    row?.style.setProperty('position','relative');
+    row?.appendChild(missBtn);
+    cb.onchange=()=>{
+      if(state.missed[key]){
+        state.missed[key]=false;
+        row?.classList.remove('missed-state');
+        missBtn.textContent='✕';tip.textContent='Mark as missed';missBtn.appendChild(tip);
+      }
+      state.checks[key]=cb.checked;
+      saveState();updateProgress(day);updateStats();updateDayScores(day);
+      if(cb.checked){showPopup(title,row?.className||'');}
+    };
+  });
+}
+function updateProgress(day){
+  const all=document.querySelectorAll(`.task-check[data-day="${day}"]`);
+  if(!all.length)return;
+  const done=Array.from(all).filter(cb=>cb.checked).length;
+  const missedCount=Array.from(all).filter(cb=>{
+    const k=`${cb.dataset.day}:${(cb.closest('.task-row')?.querySelector('.task-title')?.textContent||'').trim()}`;
+    return state.missed[k];
+  }).length;
+  const active=all.length-missedCount;
+  const pct=active>0?Math.round(done/active*100):100;
+  const b=document.getElementById(`prog-${day}`);
+  if(b)b.style.width=pct+'%';
+}
+
+function setupWater(){
+  const c=document.getElementById('waterDrops');if(!c)return;
+  c.innerHTML='';
+  for(let i=0;i<12;i++){
+    const d=document.createElement('span');
+    d.className='water-drop'+(i<state.water?' filled':'');
+    d.textContent='💧';
+    d.addEventListener('click',()=>{state.water=(state.water===i+1?i:i+1);setupWater();saveState();});
+    c.appendChild(d);
+  }
+  const l=document.getElementById('waterLabel');
+  if(l)l.textContent=`${state.water} of 8 glasses · ${state.water>=8?'🎉 Goal reached!':'Keep going!'}`;
+}
+
+function setupPrayers(){
+  const g=document.getElementById('prayerList');if(!g)return;
+  g.innerHTML='';
+  (PRAYERS_BY_DAY[state.activeDay]||PRAYERS_BY_DAY.sun).forEach(p=>{
+    const key=state.activeDay+'-'+p.name;
+    const done=!!state.prayers[key];
+    const row=document.createElement('div');row.className='prayer-row';
+    row.innerHTML=`<span class="pr-name">${p.name}</span><span class="pr-time">${p.time}</span><button class="pr-check${done?' done':''}" onclick="togPrayer('${key}',this)">${done?'✓':''}</button>`;
+    g.appendChild(row);
+  });
+  const ps=document.getElementById('prayerScore');
+  if(ps)ps.textContent=Object.values(state.prayers).filter(Boolean).length;
+}
+function togPrayer(name,btn){
+  state.prayers[name]=!state.prayers[name];
+  btn.classList.toggle('done',state.prayers[name]);
+  btn.textContent=state.prayers[name]?'✓':'';
+  const ps=document.getElementById('prayerScore');
+  if(ps)ps.textContent=Object.values(state.prayers).filter(Boolean).length;
+  saveState();
+}
+
+function setWorkCheck(v){
+  state.workCheck=v;
+  document.getElementById('wcYes').classList.toggle('sel',v==='yes');
+  document.getElementById('wcNo').classList.toggle('sel',v==='no');
+  if(v==='no')alert('Hadeer — on Wednesday class starts at 6 PM, and on other days your MBA/FMVA evening block depends on leaving on time. Protect that hour. ❤️');
+  saveState();
+}
+function togCommute(btn){btn.classList.toggle('sel');}
+
+function saveReflect(){
+  const get=id=>{const e=document.getElementById(id);return e?e.value:''};
+  state.middayText=get('middayText');state.reflectText=get('reflectText');state.carryText=get('carryText');
+  state.quranPages=parseInt(get('quranPages'))||0;state.zekrSets=parseInt(get('zekrSets'))||0;
+  state.sadaqaDone=get('sadaqaDone');state.goodDeed=get('goodDeed');
+  saveState();
+}
+
+function calcStudyHours(){
+  const keys=Object.keys(state.checks).filter(k=>state.checks[k]&&(k.includes('Financial Management')||k.includes('Business Research Methods')||k.includes('FMVA')||k.includes('Class Summary')));
+  return keys.reduce((sum,k)=>{
+    if(k.includes('45 min'))return sum+.75;
+    if(k.includes('30 min'))return sum+.5;
+    if(k.includes('15 min'))return sum+.25;
+    if(k.includes('1.5 hrs')||k.includes('1.5 hr'))return sum+1.5;
+    if(k.includes('2 hrs'))return sum+2;
+    if(k.includes('3 hrs'))return sum+3;
+    if(k.includes('1 hr'))return sum+1;
+    return sum;
+  },0);
+}
+function updateStats(){
+  let total=0;Object.values(state.checks).forEach(v=>{if(v)total++;});
+  const totalMissed=Object.values(state.missed).filter(Boolean).length;
+  const td=document.getElementById('totalDone');if(td)td.textContent=total+(totalMissed?` · ${totalMissed}✕`:'');
+  const sh=document.getElementById('studyHrs');if(sh)sh.textContent=calcStudyHours().toFixed(1)+'h';
+  const classes=Object.keys(state.checks).filter(k=>state.checks[k]&&(k.includes('Financial Management — Class')||k.includes('Business Research Methods — Class')));
+  const cc=document.getElementById('classCount');if(cc)cc.textContent=classes.length+'/2';
+}
+function updateDayScores(day){
+  const all=document.querySelectorAll(`.task-check[data-day="${day}"]`);
+  const done=Array.from(all).filter(cb=>cb.checked).length;
+  const missed=Array.from(all).filter(cb=>{
+    const k=`${cb.dataset.day}:${(cb.closest('.task-row')?.querySelector('.task-title')?.textContent||'').trim()}`;
+    return state.missed[k];
+  }).length;
+  const ds=document.getElementById('doneScore');if(ds)ds.textContent=done+(missed?` · ${missed}✕`:'');
+  const fs=document.getElementById('fmvaScore');if(fs)fs.textContent=calcStudyHours().toFixed(1)+'h';
+  const classes=Object.keys(state.checks).filter(k=>state.checks[k]&&(k.includes('Financial Management — Class')||k.includes('Business Research Methods — Class')));
+  const cs=document.getElementById('classScore');if(cs)cs.textContent=classes.length+'/2';
+}
+
+/* ── WINS ── */
+let winCat='all',lastSug=null;
+const CAT_LABELS={study:'📊 MBA Study',class:'🎓 Class',work:'💼 Work',spiritual:'🌙 Spiritual',social:'🤝 Social',health:'💧 Health'};
+function selCat(btn,cat){
+  document.querySelectorAll('.win-cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');winCat=cat;genWin();
+}
+function getPool(){
+  if(winCat==='all')return Object.entries(WIN_BANK).flatMap(([cat,items])=>items.map(i=>({...i,cat})));
+  return(WIN_BANK[winCat]||[]).map(i=>({...i,cat:winCat}));
+}
+function genWin(){
+  const pool=getPool();if(!pool.length)return;
+  let p=pool[Math.floor(Math.random()*pool.length)],t=0;
+  while(lastSug&&p.text===lastSug.text&&pool.length>1&&t++<5)p=pool[Math.floor(Math.random()*pool.length)];
+  lastSug=p;
+  document.getElementById('wsgIcon').textContent=p.icon;
+  document.getElementById('wsgText').textContent=p.text;
+  document.getElementById('wsgCat').textContent=CAT_LABELS[p.cat]||'';
+  const lb=document.getElementById('logBtn');lb.disabled=false;
+}
+function logSug(){
+  if(!lastSug)return;
+  pushWin(lastSug.icon,lastSug.text);
+  document.getElementById('wsgText').textContent='Win logged! 🎉 Generate another?';
+  document.getElementById('wsgIcon').textContent='🎉';
+  document.getElementById('wsgCat').textContent='';
+  document.getElementById('logBtn').disabled=true;
+  lastSug=null;confetti();genWin();
+}
+function addWin(){
+  const inp=document.getElementById('winInput'),text=(inp.value||'').trim();if(!text)return;
+  pushWin('⭐',text);inp.value='';confetti();
+}
+function pushWin(icon,text){
+  const d={sun:'Sun',mon:'Mon',tue:'Tue',wed:'Wed',thu:'Thu',fri:'Fri',sat:'Sat'};
+  state.wins.unshift({icon,text,day:d[state.activeDay]||'Today'});
+  renderWins();updateWinCount();saveState();
+}
+function renderWins(){
+  const l=document.getElementById('winList');if(!l)return;
+  if(!state.wins.length){l.innerHTML='<div style="text-align:center;padding:14px;color:#92400e;font-size:13px;opacity:.6">No wins yet — generate your first! 🎯</div>';return;}
+  l.innerHTML=state.wins.map((w,i)=>`<div class="win-item"><div class="wi-icon">${w.icon}</div><div class="wi-text">${w.text}</div><div class="wi-day">${w.day}</div><button class="wi-del" onclick="delWin(${i})">×</button></div>`).join('');
+}
+function delWin(i){state.wins.splice(i,1);renderWins();updateWinCount();saveState();}
+function updateWinCount(){
+  const n=state.wins.length;
+  const wc=document.getElementById('winCount');if(wc)wc.textContent=n+(n===1?' win':' wins');
+  const wl=document.getElementById('winListLabel');if(wl)wl.textContent=`This Week's Wins (${n})`;
+}
+function confetti(){
+  const z=document.getElementById('confettiZone');if(!z)return;
+  const cols=['#3730a3','#6d28d9','#d97706','#059669','#fbbf24','#a5b4fc'];
+  for(let i=0;i<10;i++)setTimeout(()=>{const d=document.createElement('div');d.className='confetti-dot';d.style.cssText=`left:${10+Math.random()*80}%;background:${cols[~~(Math.random()*cols.length)]};top:0;animation-delay:${Math.random()*.3}s`;z.appendChild(d);setTimeout(()=>d.remove(),1200);},i*50);
+}
+
+
+const FUTURE_SELF_MESSAGES=[
+  {tag:'Encouragement',text:'Future Hadeer here: you are not behind. You are building a life with work, MBA, certifications, faith, friends, and ambition. The pace feels heavy because the goal is big.'},
+  {tag:'Small secret',text:'Small secret from me: the weeks you think are “just survival” become the exact weeks you later respect yourself for. Week 10 is one of them.'},
+  {tag:'Advice',text:'Do not let FMVA steal the semester. Financial Management is not just a course; it is the language of the CRO/MD version of you.'},
+  {tag:'Encouragement',text:'You already survived harder transitions: CIB, Nawy, Halan, new responsibilities, new systems, new politics. A study week cannot defeat you.'},
+  {tag:'Small secret',text:'Small secret: people will remember your clarity more than your speed. Slow down enough to think, then move like Hadeer.'},
+  {tag:'Advice',text:'Protect your sleep like a credit limit. When it is breached, everything else becomes expensive: mood, focus, patience, and judgment.'},
+  {tag:'Encouragement',text:'You are not “too much.” You are a woman with range: credit head in the morning, MBA student at night, friend on Saturday, and still soft enough to make duaa.'},
+  {tag:'Small secret',text:'Small secret: that one-hour Saturday Finance debrief will matter more than rereading slides for four unfocused hours later.'},
+  {tag:'Advice',text:'When work gets loud, ask: “What is the credit decision here?” You are strongest when you translate noise into structure.'},
+  {tag:'Encouragement',text:'Future Hadeer is proud that you came back after Week 9 without guilt. Rest was not failure. It was maintenance.'},
+  {tag:'Small secret',text:'Small secret: your best professional edge is not only intelligence; it is that you care enough to build the system properly.'},
+  {tag:'Advice',text:'Do the Financial Management formulas by hand at least once. Your brain trusts what your hand has solved.'},
+  {tag:'Encouragement',text:'You once said your scars are part of you and you love them all. Keep that energy. Nothing you went through was wasted.'},
+  {tag:'Small secret',text:'Small secret: the future CRO version of you still prays Fajr, still loves a good plan, and still occasionally needs a silly “check my luck” button.'},
+  {tag:'Advice',text:'Do not confuse pressure with danger. Sometimes pressure is just evidence that your life is expanding.'},
+  {tag:'Encouragement',text:'You are allowed to be ambitious and human on the same day. A breakfast with a friend does not make you less disciplined.'},
+  {tag:'Small secret',text:'Small secret: the people who underestimate you usually do it before they understand the full file.'},
+  {tag:'Advice',text:'Every Sunday, choose one work priority, one MBA priority, one personal priority. Three anchors. No chaos.'},
+  {tag:'Encouragement',text:'Your future self knows this: you were never lazy. You were overloaded, and you still kept showing up.'},
+  {tag:'Small secret',text:'Small secret: the best decisions you make this semester will look boring — sleep, notes, class debrief, prayer, repeat.'},
+  {tag:'Advice',text:'In Business Research Methods, keep linking theory to Halan, factoring, mortgage, scoring, and risk governance. That is how the class becomes yours.'},
+  {tag:'Encouragement',text:'You are becoming the woman younger you needed to see: serious, educated, brave, and still deeply grateful.'},
+  {tag:'Small secret',text:'Small secret: not every battle needs a response. Some battles are won by staying elegant, documented, and impossible to ignore.'},
+  {tag:'Advice',text:'When you feel scattered, write a one-page summary. One page is your magic weapon: class, case, policy, meeting, feeling — everything becomes clearer.'},
+  {tag:'Encouragement',text:'Future Hadeer says: keep going. The version of you who wanted MD/CRO is not far away. She is being trained in weeks like this.'}
+];
+
+/* ── LUCK / CRAZY ── */
+let lastLI=-1,lastCI=-1,lastFI=-1;
+function rnd(arr,last){let i=~~(Math.random()*arr.length),t=0;while(i===last&&arr.length>1&&t++<5)i=~~(Math.random()*arr.length);return i;}
+function genLuck(){const i=rnd(LUCK_QUOTES,lastLI);lastLI=i;const e=document.getElementById('luckOut');if(e){e.textContent=LUCK_QUOTES[i];e.classList.add('show');}}
+function genCrazy(){const i=rnd(CRAZY_IDEAS,lastCI);lastCI=i;const e=document.getElementById('crazyOut');if(e){e.textContent=CRAZY_IDEAS[i];e.classList.add('show');}}
+function genFutureSelf(type){const arr=type==='secret'?FUTURE_SELF_SECRETS:FUTURE_SELF_ENCOURAGEMENT;const last=type==='secret'?lastFSI:lastFI;const i=rnd(arr,last);if(type==='secret')lastFSI=i;else lastFI=i;const e=document.getElementById('futureSelfOut');if(e){e.textContent=arr[i];e.classList.add('show');}}
+function genFutureSelf(){const i=rnd(FUTURE_SELF_MESSAGES,lastFI);lastFI=i;const e=document.getElementById('futureSelfOut');if(e){const m=FUTURE_SELF_MESSAGES[i];e.innerHTML=`<span class="future-tag">${m.tag}</span><br>${m.text}`;e.classList.add('show');}}
+function copyFun(id){const e=document.getElementById(id);if(e&&(e.innerText||e.textContent))navigator.clipboard?.writeText(e.innerText||e.textContent).catch(()=>{});}
+
+/* ── TASK POPUP ── */
+let tpTimer=null,lastPI=-1;
+function getQ(cls){
+  let pool=TASK_QUOTES;
+  if(cls.includes('class-row'))pool=TASK_QUOTES.filter(q=>q.cat==='class'||q.cat==='self');
+  else if(cls.includes('spiritual'))pool=TASK_QUOTES.filter(q=>q.cat==='spiritual');
+  else if(cls.includes('study'))pool=TASK_QUOTES.filter(q=>q.cat==='study'||q.cat==='self');
+  else if(cls.includes('work'))pool=TASK_QUOTES.filter(q=>q.cat==='work'||q.cat==='self');
+  else if(cls.includes('social'))pool=TASK_QUOTES.filter(q=>q.cat==='social'||q.cat==='self');
+  if(!pool.length)pool=TASK_QUOTES;
+  let i=~~(Math.random()*pool.length),t=0;while(i===lastPI&&pool.length>1&&t++<6)i=~~(Math.random()*pool.length);
+  lastPI=i;return pool[i];
+}
+function showPopup(title,cls){
+  const p=document.getElementById('taskPopup');if(!p)return;
+  if(tpTimer){clearTimeout(tpTimer);tpTimer=null;}
+  p.className='';
+  const q=getQ(cls);
+  document.getElementById('tpTask').textContent='✓ '+(title||'Task done');
+  document.getElementById('tpQuote').textContent=q.q;
+  document.getElementById('tpAuthor').textContent=q.a||'';
+  document.getElementById('tpIcon').textContent=q.icon||'✅';
+  // remove old bar
+  const ob=p.querySelector('.tp-bar');if(ob)ob.remove();
+  const nb=document.createElement('div');nb.className='tp-bar';p.appendChild(nb);
+  let cat='cat-'+q.cat;
+  if(cls.includes('class-row'))cat='cat-class';
+  p.classList.add('show',cat);
+  tpTimer=setTimeout(()=>closePopup(),4200);
+}
+function closePopup(){
+  const p=document.getElementById('taskPopup');if(!p)return;
+  p.classList.remove('show');p.classList.add('hide');
+  setTimeout(()=>{p.classList.remove('hide');p.className='';},400);
+  if(tpTimer){clearTimeout(tpTimer);tpTimer=null;}
+}
+
+/* ── SUMMARY ── */
+function showSummary(){
+  const day=state.activeDay;
+  const all=document.querySelectorAll(`.task-check[data-day="${day}"]`);
+  const getMissedKey=cb=>`${cb.dataset.day}:${(cb.closest('.task-row')?.querySelector('.task-title')?.textContent||'').trim()}`;
+  const done=Array.from(all).filter(cb=>cb.checked);
+  const missed=Array.from(all).filter(cb=>!cb.checked&&state.missed[getMissedKey(cb)]);
+  const todo=Array.from(all).filter(cb=>!cb.checked&&!state.missed[getMissedKey(cb)]);
+  const taskEl=t=>`<div class="sum-task"><span${t.checked?' class="st-done"':''} >${t.checked?'✓':'○'}</span> ${t.closest('.task-row').querySelector('.task-title').textContent}</div>`;
+  const missedEl=t=>`<div class="sum-task"><span style="color:#ef4444">✕</span> ${t.closest('.task-row').querySelector('.task-title').textContent}</div>`;
+  document.getElementById('summaryContent').innerHTML=
+    `<div class="sum-section"><h3>✅ Completed (${done.length})</h3>${done.map(taskEl).join('')}${!done.length?'<div class="sum-task" style="color:#9ca3af">Nothing checked yet</div>':''}</div>`+
+    (missed.length?`<div class="sum-section"><h3 style="color:#ef4444">✕ Missed (${missed.length})</h3>${missed.map(missedEl).join('')}</div>`:'')+
+    `<div class="sum-section"><h3>⭕ Remaining (${todo.length})</h3>${todo.slice(0,8).map(taskEl).join('')}</div>`+
+    `<div class="sum-section"><h3>💭 Reflection</h3><p style="font-size:13px;color:#4b5563;line-height:1.55">${state.reflectText||'Nothing written yet.'}</p></div>`+
+    `<p style="font-size:12px;color:var(--indigo);font-weight:800;margin-top:11px;text-align:center">New semester, Hadeer. Finance class. Business Research Methods. FMVA. Work. You are carrying it all. Allah sees every effort. 🎓</p>`;
+  document.getElementById('summaryOverlay').classList.add('show');
+}
+
+/* ── OVERLAYS ── */
+function openMenu(){document.getElementById('sideMenu').classList.add('show');document.getElementById('sideOverlay').classList.add('show');}
+function closeMenu(){document.getElementById('sideMenu').classList.remove('show');document.getElementById('sideOverlay').classList.remove('show');}
+function openNotif(){document.getElementById('notifPanel').classList.add('show');document.getElementById('notifOverlay').classList.add('show');document.getElementById('notifBadge').textContent='0';}
+function closeNotif(){document.getElementById('notifPanel').classList.remove('show');document.getElementById('notifOverlay').classList.remove('show');}
+function reqNotif(){
+  const s=document.getElementById('notifStatus');
+  if(!('Notification'in window)){if(s)s.textContent='Not supported here.';return;}
+  Notification.requestPermission().then(r=>{if(s)s.textContent=r==='granted'?'✅ Enabled!':'⚠️ Denied — check browser settings.';});
+}
+function scrollTop(){window.scrollTo({top:0,behavior:'smooth'});}
+function scrollTo(sel){const e=document.querySelector(sel);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});}
+
+/* ── PERSIST ── */
+function saveState(){try{localStorage.setItem('w10state',JSON.stringify(state));}catch(e){}}
+function loadState(){
+  try{const s=localStorage.getItem('w10state');if(s){const parsed=JSON.parse(s);Object.assign(state,parsed);if(!state.missed)state.missed={};}}catch(e){if(!state.missed)state.missed={};}
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v||'';};
+  set('middayText',state.middayText);set('reflectText',state.reflectText);set('carryText',state.carryText);
+  set('quranPages',state.quranPages||'');set('zekrSets',state.zekrSets||'');
+  set('sadaqaDone',state.sadaqaDone);set('goodDeed',state.goodDeed);
+  if(state.workCheck){document.getElementById('wcYes').classList.toggle('sel',state.workCheck==='yes');document.getElementById('wcNo').classList.toggle('sel',state.workCheck==='no');}
+}
+
+/* ── BOOT ── */
+window.addEventListener('DOMContentLoaded',()=>{
+  const ov=document.getElementById('openingOverlay');
+  if(localStorage.getItem('w10opened')==='1')ov?.classList.add('hide');
+  initApp();
+});
+</script>
+
+<!-- Prayer times note: Cairo, Egypt · Week 10 (21–27 Jun 2026) · checked against Aladhan Cairo June 2026 calendar. Sunday 21 Jun Asr = 4:32 PM. -->
+
+<section id="pattern-detector" style="margin:20px 0;padding:16px;border-radius:12px;border:1px solid #ccc;">
+<h2>⚠️ Pattern Detector</h2>
+<p><strong>What problem keeps showing up in different clothes?</strong></p>
+<ul>
+<li>People problem</li>
+<li>Communication problem</li>
+<li>Delegation problem</li>
+<li>Boundary problem</li>
+<li>Expectation problem</li>
+<li>Timing problem</li>
+</ul>
+<p>Did something drain your energy this week?</p>
+</section>
+
+
+<!-- EMAIL TO SELF SECTION -->
+<section id="emailSelfCard" class="card-section" style="background:linear-gradient(135deg,#eef2ff,#fefce8);border:1px solid #c7d2fe;">
+  <h2>📩 Send to Future Hadeer</h2>
+  <p style="font-size:13px;color:#374151;line-height:1.55;margin-bottom:10px">
+    Create a pre-filled email from this app. Your phone will open the email app, then you press Send.
+  </p>
+
+  <label style="font-size:12px;font-weight:900;color:var(--navy);display:block;margin-bottom:5px">Personal email</label>
+  <input id="futureEmailTo" type="email" placeholder="your.personal@email.com"
+    style="width:100%;border:1.5px solid #c7d2fe;border-radius:13px;padding:10px 11px;font-size:14px;background:#fff;margin-bottom:10px">
+
+  <textarea id="futureEmailExtra" class="textarea-field" placeholder="Optional note to Future Hadeer..."></textarea>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+    <button class="summary-btn" onclick="emailTodaySummary()">Email Today's Summary</button>
+    <button class="summary-btn" onclick="emailWeeklyReflection()">Email Weekly Reflection</button>
+    <button class="summary-btn" onclick="emailFutureSelfMsg()">Email Future Self Message</button>
+    <button class="summary-btn" onclick="emailEvidenceWall()">Email Evidence Wall</button>
+  </div>
+
+  <p id="emailSelfStatus" style="margin-top:9px;font-size:12px;font-weight:800;color:var(--indigo)"></p>
+</section>
+
+</body>
+</html>
